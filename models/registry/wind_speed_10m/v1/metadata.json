@@ -1,0 +1,40 @@
+{
+  "target": "wind_speed_10m",
+  "model_name": "lstm",
+  "family": "Deep Learning",
+  "version": 1,
+  "artifact_path": "models/registry/wind_speed_10m/v1/model.pt",
+  "features": [
+    "wind_speed_10m",
+    "wind_speed_10m_lag_1h",
+    "wind_speed_10m_lag_6h",
+    "wind_speed_10m_lag_24h",
+    "wind_speed_10m_roll_mean_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "pressure_msl",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "cloud_cover",
+    "uv_index",
+    "us_aqi",
+    "pm2_5"
+  ],
+  "val_metrics": {
+    "rmse": 3.4295,
+    "mae": 2.5811,
+    "r2": 0.2722
+  },
+  "test_metrics": {
+    "rmse": 2.9127,
+    "mae": 2.2785,
+    "r2": 0.5451
+  },
+  "trained_at": "2026-12-23T04:25:54.981058+00:00",
+  "clip_min": 0.0,
+  "clip_max": 150.0
+}

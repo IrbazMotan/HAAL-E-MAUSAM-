@@ -1,0 +1,24 @@
+{
+  "rows_total": 37891,
+  "columns_total": 296,
+  "model_feature_count": 241,
+  "timestamp_start": "2022-08-05 00:00:00+00:00",
+  "timestamp_end": "2026-11-30 18:00:00+00:00",
+  "invalid_values_caught": {},
+  "imputed_values": {
+    "precipitation_probability": 6
+  },
+  "target_non_null_counts": {
+    "us_aqi": 37867,
+    "temperature_2m": 37867,
+    "precipitation": 37867,
+    "precipitation_probability": 22724,
+    "relative_humidity_2m": 37867,
+    "uv_index": 37867,
+    "wind_speed_10m": 37867,
+    "wind_dir_sin": 37867,
+    "wind_dir_cos": 37867
+  },
+  "forecast_only_tail_rows": 24,
+  "hopsworks_synced": false
+}

@@ -1,0 +1,73 @@
+name: Daily Training, Evaluation & Explainability
+
+on:
+  schedule:
+    # Runs every day at 01:00 UTC (06:00 PKT)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Trigger reason (e.g., manual or drift:<run_id>)"
+        required: false
+        default: "manual"
+
+permissions:
+  contents: write
+
+jobs:
+  train-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies (with PyTorch CPU for LSTM champions)
+        run: |
+          python -m pip install --upgrade pip
+          grep -v -E '^\s*torch' requirements.txt > /tmp/req_no_torch.txt
+          pip install -r /tmp/req_no_torch.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run multi-family training pipeline & Model Registry gate
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT || 'HAAL_E_MAUSAM' }}
+          USE_HOPSWORKS: ${{ secrets.HOPSWORKS_API_KEY != '' && 'true' || 'false' }}
+        run: |
+          echo "Training reason: ${{ github.event.inputs.reason || 'scheduled_daily' }}"
+          python -m src.pipelines.train
+
+      - name: Refresh EDA & SHAP explainability artifacts
+        run: |
+          python -m src.analysis.eda
+          python -m src.analysis.explain
+
+      - name: Run daily AgentWeather reasoning cycle & broadcast report
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT || 'HAAL_E_MAUSAM' }}
+          USE_HOPSWORKS: ${{ secrets.HOPSWORKS_API_KEY != '' && 'true' || 'false' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL || 'openai/gpt-oss-120b' }}
+        run: |
+          python -m src.run_agents --mode daily --force-report
+
+      - name: Commit updated models, registry, artifacts & report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f models/registry/ artifacts/ data/store/*.parquet data/store/agent_state.json || true
+          if git diff --cached --quiet; then
+            echo "No training updates to commit."
+          else
+            git commit -m "chore(train): update champion registry, SHAP/EDA artifacts & daily report"
+            git push
+          fi

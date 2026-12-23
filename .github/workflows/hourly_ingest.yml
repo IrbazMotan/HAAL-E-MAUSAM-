@@ -1,0 +1,74 @@
+name: Hourly Ingestion & AgentWeather Reasoning Cycle
+
+on:
+  schedule:
+    # Runs every hour at minute 5 UTC
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_report:
+        description: "Force Weather Report Agent to generate a broadcast report"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  ingest-and-reason:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies (with PyTorch CPU for LSTM champions)
+        run: |
+          python -m pip install --upgrade pip
+          grep -v -E '^\s*torch' requirements.txt > /tmp/req_no_torch.txt
+          pip install -r /tmp/req_no_torch.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run hourly ingestion & feature pipeline
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT || 'HAAL_E_MAUSAM' }}
+          USE_HOPSWORKS: ${{ secrets.HOPSWORKS_API_KEY != '' && 'true' || 'false' }}
+          AQICN_TOKEN: ${{ secrets.AQICN_TOKEN }}
+        run: |
+          python -m src.pipelines.ingest --past-days 4
+
+      - name: Run AgentWeather LangGraph cycle
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT || 'HAAL_E_MAUSAM' }}
+          USE_HOPSWORKS: ${{ secrets.HOPSWORKS_API_KEY != '' && 'true' || 'false' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL || 'openai/gpt-oss-120b' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "${{ github.event.inputs.force_report }}" = "true" ]; then
+            python -m src.run_agents --mode hourly --force-report
+          else
+            python -m src.run_agents --mode hourly
+          fi
+
+      - name: Commit updated local store mirror & logs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/store/*.parquet data/store/agent_state.json || true
+          if git diff --cached --quiet; then
+            echo "No store updates to commit."
+          else
+            git commit -m "chore(hourly): update observations, forecasts, alerts & drift logs"
+            git push
+          fi

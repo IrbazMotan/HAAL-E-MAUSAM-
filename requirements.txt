@@ -1,0 +1,36 @@
+# Core data & numerics
+numpy>=1.26.0
+pandas>=2.1.0
+pyarrow>=15.0.0
+scipy>=1.11.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+PyYAML>=6.0.1
+joblib>=1.3.0
+
+# Feature Store & Model Registry
+hopsworks>=3.7.0
+deltalake>=0.18.0
+
+# Modeling (Statistical, Classical ML, Deep Learning)
+scikit-learn>=1.4.0
+lightgbm>=4.3.0
+statsmodels>=0.14.0
+torch>=2.2.0
+
+# Explainability
+shap>=0.45.0
+
+# Agentic Layer (LangGraph + Groq LLM)
+langgraph>=0.2.0
+langchain-core>=0.2.0
+groq>=0.9.0
+
+# Visualization & Dashboard
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.20.0
+streamlit>=1.35.0
+
+# Testing
+pytest>=8.0.0
