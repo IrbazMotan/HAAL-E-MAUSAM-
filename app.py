@@ -290,9 +290,6 @@ with st.sidebar:
         st.success("Agent cycle complete!")
         st.rerun()
 
-    st.divider()
-    st.caption("10Pearls SHINE Internship Cohort 10 · 2026")
-
 
 # ==========================================
 # HERO HEADER
