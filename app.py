@@ -59,13 +59,14 @@ st.markdown(
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         border-radius: 12px;
-        padding: 1rem 1.1rem;
+        padding: 1rem 1.2rem;
         box-shadow: 0 2px 8px rgba(20, 33, 61, 0.04);
+        margin-bottom: 0.85rem;
         height: 100%;
       }
-      .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; font-weight: 700; }
-      .kpi-value { font-size: 1.85rem; font-weight: 800; color: #14213D; margin: 0.2rem 0; line-height: 1.15; }
-      .kpi-meta { font-size: 0.80rem; color: #475569; }
+      .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; font-weight: 700; white-space: nowrap; }
+      .kpi-value { font-size: 1.65rem; font-weight: 800; color: #14213D; margin: 0.25rem 0; line-height: 1.15; white-space: nowrap; }
+      .kpi-meta { font-size: 0.82rem; color: #475569; }
       .badge-model {
         display: inline-block;
         background: #E0F2FE;
@@ -260,14 +261,18 @@ with st.sidebar:
     st.divider()
 
     st.markdown("**System Status**")
+    n_models = len(registry.get("models", {}))
+    n_drifted = int(drift_df["drifted"].sum()) if (not drift_df.empty and "drifted" in drift_df.columns) else 0
+    n_drifted_runs = int(drift_df.loc[drift_df["drifted"] == True, "run_id"].nunique()) if (not drift_df.empty and "drifted" in drift_df.columns and "run_id" in drift_df.columns) else 0  # noqa: E712
+    n_total_calls = len(calls_df)
+    n_failures = int((calls_df["status"] != "success").sum()) if (not calls_df.empty and "status" in calls_df.columns) else 0
     st.write(f"📦 Features rows: **{len(features_df):,}**")
-    st.write(f"🏆 Champion models: **{len(registry.get('models', {}))}**")
+    st.write(f"🏆 Champion models: **{n_models}** *(6 metrics)*")
     st.write(f"📜 Forecast ledger: **{len(ledger_df):,}** entries")
     st.write(f"🚨 Alerts logged: **{len(alerts_df):,}**")
-    n_drifted = int(drift_df["drifted"].sum()) if (not drift_df.empty and "drifted" in drift_df.columns) else 0
-    n_failures = int((calls_df["status"] != "success").sum()) if (not calls_df.empty and "status" in calls_df.columns) else 0
-    st.write(f"📉 Drift events flagged: **{n_drifted}**")
-    st.write(f"⚠️ LLM fallback/errors: **{n_failures}**")
+    st.write(f"📉 Drifted checks: **{n_drifted}** *({n_drifted_runs} runs)*")
+    st.write(f"⚠️ LLM fallback/errors: **{n_failures}** */ {n_total_calls} calls*")
+    st.caption("9 sub-targets cover 6 core metrics (incl. rain prob & wind sin/cos). Drift checks = per-feature × detector.")
     st.divider()
 
     lookback_hours = st.slider("Forecast chart lookback (hours)", min_value=48, max_value=336, value=120, step=24)
@@ -295,8 +300,20 @@ with st.sidebar:
 forecasts = agent_state.get("forecasts", {})
 current_obs = agent_state.get("current_observations", {})
 forecast_models = agent_state.get("forecast_models", {})
-target_ts_str = agent_state.get("target_timestamp")
-feat_ts_str = agent_state.get("feature_timestamp")
+# Sort strictly by latest observation / forecast timestamps (no hardcoded date filter)
+latest_store_ts = str(features_df["timestamp"].max()) if (not features_df.empty and "timestamp" in features_df.columns) else None
+latest_ledger_target_ts = None
+if not ledger_df.empty and "target_timestamp" in ledger_df.columns:
+    latest_ledger_target_ts = str(ledger_df.sort_values("target_timestamp", ascending=False)["target_timestamp"].iloc[0])
+
+feat_ts_str = agent_state.get("feature_timestamp") or latest_store_ts
+target_ts_str = agent_state.get("target_timestamp") or latest_ledger_target_ts
+if latest_store_ts and feat_ts_str:
+    try:
+        if pd.to_datetime(latest_store_ts, utc=True) > pd.to_datetime(feat_ts_str, utc=True):
+            feat_ts_str = latest_store_ts
+    except Exception:
+        pass
 run_id = agent_state.get("run_id", "—")
 
 st.markdown(
@@ -354,29 +371,30 @@ def _model_badge(metric: str) -> str:
     return f"{m} v{v}"
 
 
-cols = st.columns(6)
 card_specs = [
-    ("Air Quality (US AQI)", f"{aqi_val:.0f}" if aqi_val is not None else "—", f"{_aqi_category(aqi_val or 0)} · {_delta_str('us_aqi', aqi_val, '', 0)}", _model_badge("us_aqi")),
-    ("Temperature (2m)", f"{temp_val:.1f}°C" if temp_val is not None else "—", _delta_str("temperature_2m", temp_val, "°C", 1), _model_badge("temperature_2m")),
-    ("Precipitation & Rain", f"{precip_val:.2f} mm" if precip_val is not None else "—", f"Prob: {prob_val:.0f}%" if prob_val is not None else "Prob: —", _model_badge("precipitation")),
-    ("Relative Humidity", f"{hum_val:.0f}%" if hum_val is not None else "—", _delta_str("relative_humidity_2m", hum_val, "%", 0), _model_badge("relative_humidity_2m")),
-    ("UV Index", f"{uv_val:.2f}" if uv_val is not None else "—", _delta_str("uv_index", uv_val, "UV", 2), _model_badge("uv_index")),
-    ("Wind (10m)", f"{wind_val:.1f} km/h" if wind_val is not None else "—", f"Dir: {degrees_to_compass(wdir_val or 0)} ({wdir_val:.0f}°)" if wdir_val is not None else "Dir: —", _model_badge("wind_speed_10m")),
+    ("AQI (US)", f"{aqi_val:.0f}" if aqi_val is not None else "—", f"{_aqi_category(aqi_val or 0)} · {_delta_str('us_aqi', aqi_val, '', 0)}", _model_badge("us_aqi")),
+    ("TEMP (2M)", f"{temp_val:.1f}°C" if temp_val is not None else "—", _delta_str("temperature_2m", temp_val, "°C", 1), _model_badge("temperature_2m")),
+    ("PRECIPITATION", f"{precip_val:.2f} mm" if precip_val is not None else "—", f"Prob: {prob_val:.0f}%" if prob_val is not None else "Prob: —", _model_badge("precipitation")),
+    ("HUMIDITY", f"{hum_val:.0f}%" if hum_val is not None else "—", _delta_str("relative_humidity_2m", hum_val, "%", 0), _model_badge("relative_humidity_2m")),
+    ("UV INDEX", f"{uv_val:.2f}" if uv_val is not None else "—", _delta_str("uv_index", uv_val, "UV", 2), _model_badge("uv_index")),
+    ("WIND (10M)", f"{wind_val:.1f} km/h" if wind_val is not None else "—", f"Dir: {degrees_to_compass(wdir_val or 0)} ({wdir_val:.0f}°)" if wdir_val is not None else "Dir: —", _model_badge("wind_speed_10m")),
 ]
 
-for col, (lbl, val, meta, badge) in zip(cols, card_specs):
-    with col:
-        st.markdown(
-            f"""
-            <div class="kpi-card">
-              <div class="kpi-label">{lbl}</div>
-              <div class="kpi-value">{val}</div>
-              <div class="kpi-meta">{meta}</div>
-              <span class="badge-model">{badge}</span>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+for row_specs in (card_specs[:3], card_specs[3:]):
+    cols = st.columns(3)
+    for col, (lbl, val, meta, badge) in zip(cols, row_specs):
+        with col:
+            st.markdown(
+                f"""
+                <div class="kpi-card">
+                  <div class="kpi-label">{lbl}</div>
+                  <div class="kpi-value">{val}</div>
+                  <div class="kpi-meta">{meta}</div>
+                  <span class="badge-model">{badge}</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 st.write("")
 
@@ -384,11 +402,11 @@ st.write("")
 # MAIN NAVIGATION TABS
 # ==========================================
 tab_report, tab_activity, tab_models, tab_eda, tab_drift = st.tabs([
-    "📰 Weather Report & Trends",
-    "🤖 Agent Activity & Alerts",
-    "🏆 Models & SHAP Explainability",
-    "📊 EDA Insights",
-    "📉 Drift & Call Logs",
+    "Report & Trends",
+    "Agents & Alerts",
+    "Models & SHAP",
+    "EDA",
+    "Drift & Logs",
 ])
 
 # ------------------------------------------
@@ -601,11 +619,14 @@ with tab_eda:
 with tab_drift:
     st.markdown("#### Drift Monitoring (Data Drift: PSI & KS-test · Model Drift: RMSE Ratio)")
     if not drift_df.empty:
-        dc1, dc2, dc3 = st.columns(3)
+        dc1, dc2, dc3, dc4 = st.columns(4)
         dc1.metric("Total Drift Checks", f"{len(drift_df):,}")
         dc2.metric("Drifted Signals", f"{int(drift_df['drifted'].sum()):,}")
+        drifted_runs = int(drift_df.loc[drift_df["drifted"] == True, "run_id"].nunique()) if "run_id" in drift_df.columns else 0  # noqa: E712
+        total_runs = int(drift_df["run_id"].nunique()) if "run_id" in drift_df.columns else 0
+        dc3.metric("Drifted Runs", f"{drifted_runs} / {total_runs}")
         model_drift_cnt = int((drift_df["drift_type"] == "model_drift").sum()) if "drift_type" in drift_df.columns else 0
-        dc3.metric("Model Drift Checks", f"{model_drift_cnt:,}")
+        dc4.metric("Model Drift Checks", f"{model_drift_cnt:,}")
 
         # Visualize latest PSI scores
         latest_psi = drift_df[drift_df["detector"] == "PSI"].sort_values("timestamp").drop_duplicates(subset=["metric"], keep="last")
@@ -652,6 +673,7 @@ with tab_drift:
             if fails.empty:
                 st.success("Zero LLM failures or fallbacks recorded.")
             else:
-                st.dataframe(fails, width="stretch", hide_index=True)
+                fail_cols = [c for c in ["timestamp", "run_id", "agent_name", "model_used", "status", "latency_ms", "error_message"] if c in fails.columns]
+                st.dataframe(fails[fail_cols], width="stretch", hide_index=True)
     else:
         st.info("No agent LLM calls logged yet.")
