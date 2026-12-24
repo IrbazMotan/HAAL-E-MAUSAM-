@@ -1,0 +1,40 @@
+{
+  "target": "wind_dir_cos",
+  "model_name": "lstm",
+  "family": "Deep Learning",
+  "version": 2,
+  "artifact_path": "models/registry/wind_dir_cos/v2/model.pt",
+  "features": [
+    "wind_dir_cos",
+    "wind_dir_cos_lag_1h",
+    "wind_dir_cos_lag_6h",
+    "wind_dir_cos_lag_24h",
+    "wind_dir_cos_roll_mean_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "pressure_msl",
+    "wind_speed_10m",
+    "wind_dir_sin",
+    "cloud_cover",
+    "uv_index",
+    "us_aqi",
+    "pm2_5"
+  ],
+  "val_metrics": {
+    "rmse": 0.3889,
+    "mae": 0.2919,
+    "r2": 0.5854
+  },
+  "test_metrics": {
+    "rmse": 0.308,
+    "mae": 0.2273,
+    "r2": 0.6745
+  },
+  "trained_at": "2026-12-24T07:19:35.270719+00:00",
+  "clip_min": -1.0,
+  "clip_max": 1.0
+}

@@ -1,0 +1,40 @@
+{
+  "target": "uv_index",
+  "model_name": "lstm",
+  "family": "Deep Learning",
+  "version": 2,
+  "artifact_path": "models/registry/uv_index/v2/model.pt",
+  "features": [
+    "uv_index",
+    "uv_index_lag_1h",
+    "uv_index_lag_6h",
+    "uv_index_lag_24h",
+    "uv_index_roll_mean_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "pressure_msl",
+    "wind_speed_10m",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "cloud_cover",
+    "us_aqi",
+    "pm2_5"
+  ],
+  "val_metrics": {
+    "rmse": 0.3402,
+    "mae": 0.1198,
+    "r2": 0.9754
+  },
+  "test_metrics": {
+    "rmse": 0.4459,
+    "mae": 0.1866,
+    "r2": 0.967
+  },
+  "trained_at": "2026-12-24T07:19:09.308980+00:00",
+  "clip_min": 0.0,
+  "clip_max": 15.0
+}
