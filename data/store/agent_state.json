@@ -1,31 +1,31 @@
 {
-  "run_id": "run_20261224_000728_f077b",
+  "run_id": "run_20261224_071557_bdc5b",
   "run_mode": "hourly",
-  "run_timestamp": "2026-12-24T00:07:28.033555+00:00",
+  "run_timestamp": "2026-12-24T07:15:57.474136+00:00",
   "force_report": false,
   "sync_hopsworks": true,
   "trigger_retrain_subprocess": false,
-  "feature_timestamp": "2026-12-24T00:00:00+00:00",
-  "target_timestamp": "2026-12-25T00:00:00+00:00",
+  "feature_timestamp": "2026-12-24T07:00:00+00:00",
+  "target_timestamp": "2026-12-25T07:00:00+00:00",
   "current_observations": {
-    "us_aqi": 111.0,
-    "temperature_2m": 14.9,
+    "us_aqi": 102.0,
+    "temperature_2m": 22.9,
     "precipitation": 0.0,
     "precipitation_probability": 0.0,
-    "relative_humidity_2m": 47.0,
-    "uv_index": 0.0,
-    "wind_speed_10m": 9.0,
-    "wind_direction_10m": 30.0
+    "relative_humidity_2m": 23.0,
+    "uv_index": 4.35,
+    "wind_speed_10m": 5.4,
+    "wind_direction_10m": 8.0
   },
   "forecasts": {
-    "us_aqi": 94.0,
-    "temperature_2m": 15.4,
+    "us_aqi": 88.0,
+    "temperature_2m": 23.2,
     "precipitation": 0.0,
     "precipitation_probability": 0.2,
-    "relative_humidity_2m": 48.1,
-    "uv_index": 0.0,
-    "wind_speed_10m": 8.6,
-    "wind_direction_10m": 32.0
+    "relative_humidity_2m": 27.4,
+    "uv_index": 4.48,
+    "wind_speed_10m": 7.0,
+    "wind_direction_10m": 53.0
   },
   "forecast_models": {
     "us_aqi": {
@@ -84,48 +84,48 @@
   "has_new_alert": false,
   "drift_events": [
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_us_aqi_5f0bea",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_us_aqi_42292f",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "us_aqi",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.172,
+      "score": 4.8987,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=125.73 vs train mean=93.27 (n=168h)"
+      "details": "Live mean=126.55 vs train mean=93.27 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_us_aqi_98c203",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_us_aqi_ba82b6",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "us_aqi",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.622,
+      "score": 0.6636,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=2.791e-56 (alpha=0.01, n_live=168)"
+      "details": "p-value=4.707e-65 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_temperature_2m_704d46",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_temperature_2m_7494f7",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "temperature_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 3.562,
+      "score": 3.5834,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=20.93 vs train mean=26.51 (n=168h)"
+      "details": "Live mean=20.79 vs train mean=26.51 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_temperature_2m_00af4c",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_temperature_2m_73fc81",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "temperature_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -136,35 +136,35 @@
       "details": "p-value=7.785e-39 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_relative_humidity_2m_11d8aa",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_relative_humidity_2m_d808d4",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 1.2779,
+      "score": 1.2842,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=46.39 vs train mean=66.86 (n=168h)"
+      "details": "Live mean=46.13 vs train mean=66.86 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_relative_humidity_2m_334591",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_relative_humidity_2m_dd70ce",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.4654,
+      "score": 0.4832,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=2.394e-30 (alpha=0.01, n_live=168)"
+      "details": "p-value=8.132e-33 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_precipitation_8f3011",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_precipitation_077f94",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -175,9 +175,9 @@
       "details": "Live mean=0.00 vs train mean=0.03 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_precipitation_0abf80",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_precipitation_20f07b",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -188,9 +188,9 @@
       "details": "p-value=0.5553 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_precipitation_probability_9b03ed",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_precipitation_probability_9faa31",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "precipitation_probability",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -201,9 +201,9 @@
       "details": "Live mean=1.67 vs train mean=3.93 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_precipitation_probability_7f3867",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_precipitation_probability_f67384",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "precipitation_probability",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -214,9 +214,9 @@
       "details": "p-value=0.003884 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_uv_index_91311a",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_uv_index_222e50",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -224,12 +224,12 @@
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=1.13 vs train mean=1.70 (n=168h)"
+      "details": "Live mean=1.12 vs train mean=1.70 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_uv_index_14fb3b",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_uv_index_b4df27",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -240,22 +240,22 @@
       "details": "p-value=0.001184 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_wind_speed_10m_116545",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_wind_speed_10m_1cfd92",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.6684,
+      "score": 4.6805,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=7.38 vs train mean=15.49 (n=168h)"
+      "details": "Live mean=7.31 vs train mean=15.49 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_wind_speed_10m_56ccf2",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_wind_speed_10m_05c4b0",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -266,74 +266,74 @@
       "details": "p-value=3.644e-63 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_pm2_5_d940db",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_pm2_5_36cdb1",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "pm2_5",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 2.4335,
+      "score": 2.3215,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=48.95 vs train mean=30.74 (n=168h)"
+      "details": "Live mean=48.72 vs train mean=30.74 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_pm2_5_2eb9d9",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_pm2_5_234a2a",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "pm2_5",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.5137,
+      "score": 0.5078,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=2.663e-37 (alpha=0.01, n_live=168)"
+      "details": "p-value=2.133e-36 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_pressure_msl_ed803d",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_pressure_msl_650751",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "pressure_msl",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 6.116,
+      "score": 6.1633,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=1017.68 vs train mean=1008.72 (n=168h)"
+      "details": "Live mean=1017.78 vs train mean=1008.72 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_pressure_msl_10a35a",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_pressure_msl_26d8ce",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "pressure_msl",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.7795,
+      "score": 0.7809,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=5.058e-95 (alpha=0.01, n_live=168)"
+      "details": "p-value=1.964e-95 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_psi_dew_point_2m_a562a8",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_psi_dew_point_2m_2ce4b8",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "dew_point_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.9811,
+      "score": 5.0051,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=7.97 vs train mean=18.85 (n=168h)"
+      "details": "Live mean=7.77 vs train mean=18.85 (n=168h)"
     },
     {
-      "event_id": "run_20261224_000728_f077b_data_ks_dew_point_2m_558de0",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:31.528554+00:00",
+      "event_id": "run_20261224_071557_bdc5b_data_ks_dew_point_2m_07ddbb",
+      "run_id": "run_20261224_071557_bdc5b",
+      "timestamp": "2026-12-24T07:16:01.971511+00:00",
       "metric": "dew_point_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -346,38 +346,14 @@
   ],
   "drift_detected": true,
   "retrain_triggered": true,
-  "retrain_reason": "Drift exceeded threshold: us_aqi (PSI=4.172), us_aqi (KS_test=0.622), temperature_2m (PSI=3.562), temperature_2m (KS_test=0.5236), relative_humidity_2m (PSI=1.2779)",
-  "weather_report_executed": true,
-  "weather_report": {
-    "report_id": "run_20261224_000728_f077b_report",
-    "run_id": "run_20261224_000728_f077b",
-    "timestamp": "2026-12-24T00:07:36.275592+00:00",
-    "target_timestamp": "2026-12-25T00:00:00+00:00",
-    "report_markdown": "**Karachi Weather & Air\u2011Quality Bulletin \u2013 05:00\u202fPKT,\u202fFriday\u202f25\u202fDec\u202f2026**\n\n- **Temperature:** The city is feeling a cool 14.9\u202f\u00b0C this early morning, edging up to a mild 15.4\u202f\u00b0C over the next 24\u202fhours. Expect a gentle rise as the day progresses, but night\u2011time lows will stay comfortably above 14\u202f\u00b0C.  \n\n- **Precipitation & Probability:** No rain is recorded at the moment and the forecast shows a dry spell ahead. The chance of precipitation remains negligible at 0\u202f% now, rising only to a marginal 20\u202f% by tomorrow evening \u2013 still well below any concern for wet conditions.  \n\n- **Relative Humidity:** Humidity sits at 47\u202f% this hour, climbing slightly to 48\u202f% in the forecast. The modest moisture level will keep the air feeling fresh rather than muggy.  \n\n- **UV Index:** With the sun still low on the horizon, the UV index is 0. It will stay at zero through the night and only begin to rise after sunrise; sunscreen can be postponed until later in the day.  \n\n- **Wind:** A light breeze from the north\u2011north\u2011east (30\u00b0\u201332\u00b0) blows at 9\u202fkm/h now, easing to 8.6\u202fkm/h later. The gentle flow will aid ventilation without creating any wind\u2011chill effect.  \n\n- **Air Quality (US\u2011AQI):** Current AQI reads 111 \u2013 classified as \u201cUnhealthy for Sensitive Groups.\u201d The forecast improves to 94 (moderate) within the next 24\u202fhours as sea breezes disperse pollutants. Residents with respiratory conditions should limit prolonged outdoor exertion this morning but can expect better air quality by late afternoon.\n\n**Bottom line:** A crisp, dry start to the day with comfortable temperatures, light NNE winds, and improving air quality. No rain, no UV risk, and only a brief advisory for sensitive individuals. Stay tuned for the midday update.",
-    "alert_count": 0,
-    "generated_by": "openai/gpt-oss-120b",
-    "status": "success"
-  },
-  "agent_calls": [
-    {
-      "call_id": "run_20261224_000728_f077b_weather_report_agent_04872c00",
-      "run_id": "run_20261224_000728_f077b",
-      "timestamp": "2026-12-24T00:07:34.622387+00:00",
-      "agent_name": "weather_report_agent",
-      "prompt": "[SYSTEM]\nYou are a seasoned television meteorologist anchoring the Karachi weather & air-quality desk for 'AgentWeather \u2014 Haal-e-Mausam'. Write one crisp, authoritative, news-style weather report (180\u2013240 words) formatted in clean Markdown with a bold headline. Cover all six metrics accurately.\n\n[USER]\nValid target time: Friday, 25 December 2026 at 05:00 PKT\nCurrent observations: {\"us_aqi\": 111.0, \"temperature_2m\": 14.9, \"precipitation\": 0.0, \"precipitation_probability\": 0.0, \"relative_humidity_2m\": 47.0, \"uv_index\": 0.0, \"wind_speed_10m\": 9.0, \"wind_direction_10m\": 30.0}\n24h-ahead forecasts: {\"us_aqi\": 94.0, \"temperature_2m\": 15.4, \"precipitation\": 0.0, \"precipitation_probability\": 0.2, \"relative_humidity_2m\": 48.1, \"uv_index\": 0.0, \"wind_speed_10m\": 8.6, \"wind_direction_10m\": 32.0} (wind direction = NNE)\nTriggered alerts: []\nWrite the broadcast weather report now.",
-      "response": "**Karachi Weather & Air\u2011Quality Bulletin \u2013 05:00\u202fPKT,\u202fFriday\u202f25\u202fDec\u202f2026**\n\n- **Temperature:** The city is feeling a cool 14.9\u202f\u00b0C this early morning, edging up to a mild 15.4\u202f\u00b0C over the next 24\u202fhours. Expect a gentle rise as the day progresses, but night\u2011time lows will stay comfortably above 14\u202f\u00b0C.  \n\n- **Precipitation & Probability:** No rain is recorded at the moment and the forecast shows a dry spell ahead. The chance of precipitation remains negligible at 0\u202f% now, rising only to a marginal 20\u202f% by tomorrow evening \u2013 still well below any concern for wet conditions.  \n\n- **Relative Humidity:** Humidity sits at 47\u202f% this hour, climbing slightly to 48\u202f% in the forecast. The modest moisture level will keep the air feeling fresh rather than muggy.  \n\n- **UV Index:** With the sun still low on the horizon, the UV index is 0. It will stay at zero through the night and only begin to rise after sunrise; sunscreen can be postponed until later in the day.  \n\n- **Wind:** A light breeze from the north\u2011north\u2011east (30\u00b0\u201332\u00b0) blows at 9\u202fkm/h now, easing to 8.6\u202fkm/h later. The gentle flow will aid ventilation without creating any wind\u2011chill effect.  \n\n- **Air Quality (US\u2011AQI):** Current AQI reads 111 \u2013 classified as \u201cUnhealthy for Sensitive Groups.\u201d The forecast improves to 94 (moderate) within the next 24\u202fhours as sea breezes disperse pollutants. Residents with respiratory conditions should limit prolonged outdoor exertion this morning but can expect better air quality by late afternoon.\n\n**Bottom line:** A crisp, dry start to the day with comfortable temperatures, light NNE winds, and improving air quality. No rain, no UV risk, and only a brief advisory for sensitive individuals. Stay tuned for the midday update.",
-      "model_used": "openai/gpt-oss-120b",
-      "latency_ms": 1626.62,
-      "status": "success",
-      "error_message": ""
-    }
-  ],
+  "retrain_reason": "Drift exceeded threshold: us_aqi (PSI=4.8987), us_aqi (KS_test=0.6636), temperature_2m (PSI=3.5834), temperature_2m (KS_test=0.5236), relative_humidity_2m (PSI=1.2842)",
+  "weather_report_executed": false,
+  "agent_calls": [],
   "execution_trace": [
-    "forecast_agent: produced 8 forecasts for 2026-12-25T00:00:00+00:00",
+    "forecast_agent: produced 8 forecasts for 2026-12-25T07:00:00+00:00",
     "alert_agent: 0 hazard rule(s) triggered",
-    "drift_agent: checked 20 signals, drift_detected=True, retrain_flagged=True",
-    "weather_report_agent: generated report (success)"
+    "drift_agent: checked 20 signals, drift_detected=True, retrain_flagged=True"
   ],
   "errors": [],
-  "saved_at": "2026-12-24T00:07:42.391569+00:00"
+  "saved_at": "2026-12-24T07:16:05.853079+00:00"
 }
