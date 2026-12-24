@@ -1,31 +1,31 @@
 {
-  "run_id": "run_20261223_195318_7bd5a",
+  "run_id": "run_20261224_000728_f077b",
   "run_mode": "hourly",
-  "run_timestamp": "2026-12-23T19:53:18.985334+00:00",
+  "run_timestamp": "2026-12-24T00:07:28.033555+00:00",
   "force_report": false,
   "sync_hopsworks": true,
   "trigger_retrain_subprocess": false,
-  "feature_timestamp": "2026-12-23T19:00:00+00:00",
-  "target_timestamp": "2026-12-24T19:00:00+00:00",
+  "feature_timestamp": "2026-12-24T00:00:00+00:00",
+  "target_timestamp": "2026-12-25T00:00:00+00:00",
   "current_observations": {
-    "us_aqi": 123.0,
-    "temperature_2m": 17.4,
+    "us_aqi": 111.0,
+    "temperature_2m": 14.9,
     "precipitation": 0.0,
     "precipitation_probability": 0.0,
-    "relative_humidity_2m": 42.0,
+    "relative_humidity_2m": 47.0,
     "uv_index": 0.0,
-    "wind_speed_10m": 7.6,
-    "wind_direction_10m": 346.0
+    "wind_speed_10m": 9.0,
+    "wind_direction_10m": 30.0
   },
   "forecasts": {
-    "us_aqi": 108.0,
-    "temperature_2m": 17.1,
+    "us_aqi": 94.0,
+    "temperature_2m": 15.4,
     "precipitation": 0.0,
-    "precipitation_probability": 0.1,
-    "relative_humidity_2m": 48.2,
+    "precipitation_probability": 0.2,
+    "relative_humidity_2m": 48.1,
     "uv_index": 0.0,
-    "wind_speed_10m": 7.6,
-    "wind_direction_10m": 30.0
+    "wind_speed_10m": 8.6,
+    "wind_direction_10m": 32.0
   },
   "forecast_models": {
     "us_aqi": {
@@ -79,69 +79,40 @@
       "version": 1
     }
   },
-  "triggered_rules": [
-    {
-      "metric": "us_aqi",
-      "code": "AQI_SENSITIVE",
-      "severity": "watch",
-      "title": "Unhealthy Air Quality for Sensitive Groups",
-      "forecast_value": 108.0,
-      "unit": "AQI",
-      "threshold": ">= 101"
-    }
-  ],
-  "alerts": [
-    {
-      "alert_id": "run_20261223_195318_7bd5a_AQI_SENSITIVE_0f5c99",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:22.030243+00:00",
-      "target_timestamp": "2026-12-24T19:00:00+00:00",
-      "metric": "us_aqi",
-      "code": "AQI_SENSITIVE",
-      "severity": "watch",
-      "title": "Unhealthy Air Quality for Sensitive Groups",
-      "forecast_value": 108.0,
-      "unit": "AQI",
-      "threshold": ">= 101",
-      "general_public": "Limit prolonged outdoor activities and keep windows closed; use fans or air purifiers if available.",
-      "sensitive_groups": "Stay indoors as much as possible, avoid strenuous exertion, and keep any respiratory medication handy.",
-      "outdoor_workers": "Reduce workload, take frequent shaded breaks, and wear N95\u2011type masks to limit inhalation of polluted air.",
-      "generated_by": "openai/gpt-oss-120b",
-      "status": "success"
-    }
-  ],
-  "has_new_alert": true,
+  "triggered_rules": [],
+  "alerts": [],
+  "has_new_alert": false,
   "drift_events": [
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_us_aqi_258d85",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_us_aqi_5f0bea",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "us_aqi",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 3.483,
+      "score": 4.172,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=124.96 vs train mean=93.27 (n=168h)"
+      "details": "Live mean=125.73 vs train mean=93.27 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_us_aqi_120fff",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_us_aqi_98c203",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "us_aqi",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.5922,
+      "score": 0.622,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=1.523e-50 (alpha=0.01, n_live=168)"
+      "details": "p-value=2.791e-56 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_temperature_2m_03a2d1",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_temperature_2m_704d46",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "temperature_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -149,12 +120,12 @@
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=21.02 vs train mean=26.51 (n=168h)"
+      "details": "Live mean=20.93 vs train mean=26.51 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_temperature_2m_be2590",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_temperature_2m_00af4c",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "temperature_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -165,35 +136,35 @@
       "details": "p-value=7.785e-39 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_relative_humidity_2m_41c53a",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_relative_humidity_2m_11d8aa",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 1.0657,
+      "score": 1.2779,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=47.52 vs train mean=66.86 (n=168h)"
+      "details": "Live mean=46.39 vs train mean=66.86 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_relative_humidity_2m_b7a519",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_relative_humidity_2m_334591",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.4356,
+      "score": 0.4654,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=1.751e-26 (alpha=0.01, n_live=168)"
+      "details": "p-value=2.394e-30 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_precipitation_a9679d",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_precipitation_8f3011",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -204,9 +175,9 @@
       "details": "Live mean=0.00 vs train mean=0.03 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_precipitation_ef4511",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_precipitation_0abf80",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -217,9 +188,9 @@
       "details": "p-value=0.5553 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_precipitation_probability_329dd5",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_precipitation_probability_9b03ed",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "precipitation_probability",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -230,9 +201,9 @@
       "details": "Live mean=1.67 vs train mean=3.93 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_precipitation_probability_cac978",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_precipitation_probability_7f3867",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "precipitation_probability",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -243,9 +214,9 @@
       "details": "p-value=0.003884 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_uv_index_ea2893",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_uv_index_91311a",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -256,9 +227,9 @@
       "details": "Live mean=1.13 vs train mean=1.70 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_uv_index_5cbd8a",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_uv_index_14fb3b",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -269,100 +240,100 @@
       "details": "p-value=0.001184 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_wind_speed_10m_53fe06",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_wind_speed_10m_116545",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.6615,
+      "score": 4.6684,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=7.36 vs train mean=15.49 (n=168h)"
+      "details": "Live mean=7.38 vs train mean=15.49 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_wind_speed_10m_892b0f",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_wind_speed_10m_56ccf2",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.6604,
+      "score": 0.655,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=2.447e-64 (alpha=0.01, n_live=168)"
+      "details": "p-value=3.644e-63 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_pm2_5_1f0caf",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_pm2_5_d940db",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "pm2_5",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 2.8414,
+      "score": 2.4335,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=49.32 vs train mean=30.74 (n=168h)"
+      "details": "Live mean=48.95 vs train mean=30.74 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_pm2_5_f62cb2",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_pm2_5_2eb9d9",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "pm2_5",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.5078,
+      "score": 0.5137,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=2.133e-36 (alpha=0.01, n_live=168)"
+      "details": "p-value=2.663e-37 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_pressure_msl_71ca1e",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_pressure_msl_ed803d",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "pressure_msl",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 5.973,
+      "score": 6.116,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=1017.59 vs train mean=1008.72 (n=168h)"
+      "details": "Live mean=1017.68 vs train mean=1008.72 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_pressure_msl_08011a",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_pressure_msl_10a35a",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "pressure_msl",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.756,
+      "score": 0.7795,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=3.409e-88 (alpha=0.01, n_live=168)"
+      "details": "p-value=5.058e-95 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_psi_dew_point_2m_3b79c9",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_psi_dew_point_2m_a562a8",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "dew_point_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.9318,
+      "score": 4.9811,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=8.35 vs train mean=18.85 (n=168h)"
+      "details": "Live mean=7.97 vs train mean=18.85 (n=168h)"
     },
     {
-      "event_id": "run_20261223_195318_7bd5a_data_ks_dew_point_2m_2a2afb",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:25.425262+00:00",
+      "event_id": "run_20261224_000728_f077b_data_ks_dew_point_2m_558de0",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:31.528554+00:00",
       "metric": "dew_point_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -375,50 +346,38 @@
   ],
   "drift_detected": true,
   "retrain_triggered": true,
-  "retrain_reason": "Drift exceeded threshold: us_aqi (PSI=3.483), us_aqi (KS_test=0.5922), temperature_2m (PSI=3.562), temperature_2m (KS_test=0.5236), relative_humidity_2m (PSI=1.0657)",
+  "retrain_reason": "Drift exceeded threshold: us_aqi (PSI=4.172), us_aqi (KS_test=0.622), temperature_2m (PSI=3.562), temperature_2m (KS_test=0.5236), relative_humidity_2m (PSI=1.2779)",
   "weather_report_executed": true,
   "weather_report": {
-    "report_id": "run_20261223_195318_7bd5a_report",
-    "run_id": "run_20261223_195318_7bd5a",
-    "timestamp": "2026-12-23T19:53:29.437268+00:00",
-    "target_timestamp": "2026-12-24T19:00:00+00:00",
-    "report_markdown": "**\ud83d\uddde\ufe0f\u202fAgentWeather \u2013 Haal\u2011e\u2011Mausam: Karachi Weather & Air\u2011Quality Update \u2013 25\u202fDec\u202f2026**\n\nGood evening, Karachi! I\u2019m your meteorologist, bringing you the latest 24\u2011hour outlook in crisp, actionable terms.\n\n- **Current temperature:** 17.4\u202f\u00b0C, feeling slightly cool under clear skies.  \n- **Tonight\u2019s humidity:** 42\u202f% \u2013 dry enough for comfortable sleep, but keep skin moisturised.  \n- **Wind:** Light and steady from the north\u2011north\u2011west at 7.6\u202fkm/h (346\u00b0). Expect a gentle breeze that will shift to north\u2011north\u2011east (30\u00b0) by tomorrow morning, still at 7.6\u202fkm/h.  \n- **Precipitation:** No rain on the radar; probability remains at 0\u202f% for the next 24\u202fhours.  \n- **UV index:** 0 \u2013 night\u2011time, no sun exposure risk.  \n- **Air\u2011quality (US\u2011AQI):** 123\u202f\u2014\u202fclassified as *Unhealthy for Sensitive Groups*. The city is under a **\u201cUnhealthy Air Quality for Sensitive Groups \u2013 Watch\u201d** alert.\n\n**Forecast (next 24\u202fh):**  \nTemperatures will dip marginally to 17.1\u202f\u00b0C, with humidity rising to 48\u202f% as the night deepens. The wind will turn NNE, keeping the air moving but not enough to disperse pollutants quickly. AQI is expected to improve modestly to 108, still within the \u201cUnhealthy for Sensitive Groups\u201d band, so vulnerable individuals (asthma, heart disease, children, elderly) should limit prolonged outdoor exertion.\n\n**Take\u2011away:** Dress in a light jacket, stay hydrated, and consider indoor activities if you belong to a sensitive group. Keep an eye on the AQI updates, and we\u2019ll bring you fresh numbers at the top of the hour. Stay safe, Karachi!",
-    "alert_count": 1,
+    "report_id": "run_20261224_000728_f077b_report",
+    "run_id": "run_20261224_000728_f077b",
+    "timestamp": "2026-12-24T00:07:36.275592+00:00",
+    "target_timestamp": "2026-12-25T00:00:00+00:00",
+    "report_markdown": "**Karachi Weather & Air\u2011Quality Bulletin \u2013 05:00\u202fPKT,\u202fFriday\u202f25\u202fDec\u202f2026**\n\n- **Temperature:** The city is feeling a cool 14.9\u202f\u00b0C this early morning, edging up to a mild 15.4\u202f\u00b0C over the next 24\u202fhours. Expect a gentle rise as the day progresses, but night\u2011time lows will stay comfortably above 14\u202f\u00b0C.  \n\n- **Precipitation & Probability:** No rain is recorded at the moment and the forecast shows a dry spell ahead. The chance of precipitation remains negligible at 0\u202f% now, rising only to a marginal 20\u202f% by tomorrow evening \u2013 still well below any concern for wet conditions.  \n\n- **Relative Humidity:** Humidity sits at 47\u202f% this hour, climbing slightly to 48\u202f% in the forecast. The modest moisture level will keep the air feeling fresh rather than muggy.  \n\n- **UV Index:** With the sun still low on the horizon, the UV index is 0. It will stay at zero through the night and only begin to rise after sunrise; sunscreen can be postponed until later in the day.  \n\n- **Wind:** A light breeze from the north\u2011north\u2011east (30\u00b0\u201332\u00b0) blows at 9\u202fkm/h now, easing to 8.6\u202fkm/h later. The gentle flow will aid ventilation without creating any wind\u2011chill effect.  \n\n- **Air Quality (US\u2011AQI):** Current AQI reads 111 \u2013 classified as \u201cUnhealthy for Sensitive Groups.\u201d The forecast improves to 94 (moderate) within the next 24\u202fhours as sea breezes disperse pollutants. Residents with respiratory conditions should limit prolonged outdoor exertion this morning but can expect better air quality by late afternoon.\n\n**Bottom line:** A crisp, dry start to the day with comfortable temperatures, light NNE winds, and improving air quality. No rain, no UV risk, and only a brief advisory for sensitive individuals. Stay tuned for the midday update.",
+    "alert_count": 0,
     "generated_by": "openai/gpt-oss-120b",
     "status": "success"
   },
   "agent_calls": [
     {
-      "call_id": "run_20261223_195318_7bd5a_alert_agent:AQI_SENSITIVE_fb81010e",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:22.030330+00:00",
-      "agent_name": "alert_agent:AQI_SENSITIVE",
-      "prompt": "[SYSTEM]\nYou are the AgentWeather Hazard Alert Specialist for Karachi, Pakistan. Write concise, actionable, calm public safety advisories. Respond ONLY with valid JSON containing keys: general_public, sensitive_groups, outdoor_workers.\n\n[USER]\nMetric hazard triggered:\n- Title: Unhealthy Air Quality for Sensitive Groups\n- Severity: WATCH\n- Forecast (+24h): 108.0 AQI (rule: >= 101)\n- Full 24h context: {\"us_aqi\": 108.0, \"temperature_2m\": 17.1, \"precipitation\": 0.0, \"precipitation_probability\": 0.1, \"relative_humidity_2m\": 48.2, \"uv_index\": 0.0, \"wind_speed_10m\": 7.6, \"wind_direction_10m\": 30.0}\nReturn JSON with 1\u20132 practical sentences each for general_public, sensitive_groups, and outdoor_workers.",
-      "response": "{\n  \"general_public\": \"Limit prolonged outdoor activities and keep windows closed; use fans or air purifiers if available.\",\n  \"sensitive_groups\": \"Stay indoors as much as possible, avoid strenuous exertion, and keep any respiratory medication handy.\",\n  \"outdoor_workers\": \"Reduce workload, take frequent shaded breaks, and wear N95\u2011type masks to limit inhalation of polluted air.\"\n}",
-      "model_used": "openai/gpt-oss-120b",
-      "latency_ms": 589.12,
-      "status": "success",
-      "error_message": ""
-    },
-    {
-      "call_id": "run_20261223_195318_7bd5a_weather_report_agent_d7318216",
-      "run_id": "run_20261223_195318_7bd5a",
-      "timestamp": "2026-12-23T19:53:28.192895+00:00",
+      "call_id": "run_20261224_000728_f077b_weather_report_agent_04872c00",
+      "run_id": "run_20261224_000728_f077b",
+      "timestamp": "2026-12-24T00:07:34.622387+00:00",
       "agent_name": "weather_report_agent",
-      "prompt": "[SYSTEM]\nYou are a seasoned television meteorologist anchoring the Karachi weather & air-quality desk for 'AgentWeather \u2014 Haal-e-Mausam'. Write one crisp, authoritative, news-style weather report (180\u2013240 words) formatted in clean Markdown with a bold headline. Cover all six metrics accurately.\n\n[USER]\nValid target time: Friday, 25 December 2026 at 00:00 PKT\nCurrent observations: {\"us_aqi\": 123.0, \"temperature_2m\": 17.4, \"precipitation\": 0.0, \"precipitation_probability\": 0.0, \"relative_humidity_2m\": 42.0, \"uv_index\": 0.0, \"wind_speed_10m\": 7.6, \"wind_direction_10m\": 346.0}\n24h-ahead forecasts: {\"us_aqi\": 108.0, \"temperature_2m\": 17.1, \"precipitation\": 0.0, \"precipitation_probability\": 0.1, \"relative_humidity_2m\": 48.2, \"uv_index\": 0.0, \"wind_speed_10m\": 7.6, \"wind_direction_10m\": 30.0} (wind direction = NNE)\nTriggered alerts: [{\"title\": \"Unhealthy Air Quality for Sensitive Groups\", \"severity\": \"watch\", \"value\": 108.0, \"unit\": \"AQI\"}]\nWrite the broadcast weather report now.",
-      "response": "**\ud83d\uddde\ufe0f\u202fAgentWeather \u2013 Haal\u2011e\u2011Mausam: Karachi Weather & Air\u2011Quality Update \u2013 25\u202fDec\u202f2026**\n\nGood evening, Karachi! I\u2019m your meteorologist, bringing you the latest 24\u2011hour outlook in crisp, actionable terms.\n\n- **Current temperature:** 17.4\u202f\u00b0C, feeling slightly cool under clear skies.  \n- **Tonight\u2019s humidity:** 42\u202f% \u2013 dry enough for comfortable sleep, but keep skin moisturised.  \n- **Wind:** Light and steady from the north\u2011north\u2011west at 7.6\u202fkm/h (346\u00b0). Expect a gentle breeze that will shift to north\u2011north\u2011east (30\u00b0) by tomorrow morning, still at 7.6\u202fkm/h.  \n- **Precipitation:** No rain on the radar; probability remains at 0\u202f% for the next 24\u202fhours.  \n- **UV index:** 0 \u2013 night\u2011time, no sun exposure risk.  \n- **Air\u2011quality (US\u2011AQI):** 123\u202f\u2014\u202fclassified as *Unhealthy for Sensitive Groups*. The city is under a **\u201cUnhealthy Air Quality for Sensitive Groups \u2013 Watch\u201d** alert.\n\n**Forecast (next 24\u202fh):**  \nTemperatures will dip marginally to 17.1\u202f\u00b0C, with humidity rising to 48\u202f% as the night deepens. The wind will turn NNE, keeping the air moving but not enough to disperse pollutants quickly. AQI is expected to improve modestly to 108, still within the \u201cUnhealthy for Sensitive Groups\u201d band, so vulnerable individuals (asthma, heart disease, children, elderly) should limit prolonged outdoor exertion.\n\n**Take\u2011away:** Dress in a light jacket, stay hydrated, and consider indoor activities if you belong to a sensitive group. Keep an eye on the AQI updates, and we\u2019ll bring you fresh numbers at the top of the hour. Stay safe, Karachi!",
+      "prompt": "[SYSTEM]\nYou are a seasoned television meteorologist anchoring the Karachi weather & air-quality desk for 'AgentWeather \u2014 Haal-e-Mausam'. Write one crisp, authoritative, news-style weather report (180\u2013240 words) formatted in clean Markdown with a bold headline. Cover all six metrics accurately.\n\n[USER]\nValid target time: Friday, 25 December 2026 at 05:00 PKT\nCurrent observations: {\"us_aqi\": 111.0, \"temperature_2m\": 14.9, \"precipitation\": 0.0, \"precipitation_probability\": 0.0, \"relative_humidity_2m\": 47.0, \"uv_index\": 0.0, \"wind_speed_10m\": 9.0, \"wind_direction_10m\": 30.0}\n24h-ahead forecasts: {\"us_aqi\": 94.0, \"temperature_2m\": 15.4, \"precipitation\": 0.0, \"precipitation_probability\": 0.2, \"relative_humidity_2m\": 48.1, \"uv_index\": 0.0, \"wind_speed_10m\": 8.6, \"wind_direction_10m\": 32.0} (wind direction = NNE)\nTriggered alerts: []\nWrite the broadcast weather report now.",
+      "response": "**Karachi Weather & Air\u2011Quality Bulletin \u2013 05:00\u202fPKT,\u202fFriday\u202f25\u202fDec\u202f2026**\n\n- **Temperature:** The city is feeling a cool 14.9\u202f\u00b0C this early morning, edging up to a mild 15.4\u202f\u00b0C over the next 24\u202fhours. Expect a gentle rise as the day progresses, but night\u2011time lows will stay comfortably above 14\u202f\u00b0C.  \n\n- **Precipitation & Probability:** No rain is recorded at the moment and the forecast shows a dry spell ahead. The chance of precipitation remains negligible at 0\u202f% now, rising only to a marginal 20\u202f% by tomorrow evening \u2013 still well below any concern for wet conditions.  \n\n- **Relative Humidity:** Humidity sits at 47\u202f% this hour, climbing slightly to 48\u202f% in the forecast. The modest moisture level will keep the air feeling fresh rather than muggy.  \n\n- **UV Index:** With the sun still low on the horizon, the UV index is 0. It will stay at zero through the night and only begin to rise after sunrise; sunscreen can be postponed until later in the day.  \n\n- **Wind:** A light breeze from the north\u2011north\u2011east (30\u00b0\u201332\u00b0) blows at 9\u202fkm/h now, easing to 8.6\u202fkm/h later. The gentle flow will aid ventilation without creating any wind\u2011chill effect.  \n\n- **Air Quality (US\u2011AQI):** Current AQI reads 111 \u2013 classified as \u201cUnhealthy for Sensitive Groups.\u201d The forecast improves to 94 (moderate) within the next 24\u202fhours as sea breezes disperse pollutants. Residents with respiratory conditions should limit prolonged outdoor exertion this morning but can expect better air quality by late afternoon.\n\n**Bottom line:** A crisp, dry start to the day with comfortable temperatures, light NNE winds, and improving air quality. No rain, no UV risk, and only a brief advisory for sensitive individuals. Stay tuned for the midday update.",
       "model_used": "openai/gpt-oss-120b",
-      "latency_ms": 1240.45,
+      "latency_ms": 1626.62,
       "status": "success",
       "error_message": ""
     }
   ],
   "execution_trace": [
-    "forecast_agent: produced 8 forecasts for 2026-12-24T19:00:00+00:00",
-    "alert_agent: 1 hazard rule(s) triggered",
+    "forecast_agent: produced 8 forecasts for 2026-12-25T00:00:00+00:00",
+    "alert_agent: 0 hazard rule(s) triggered",
     "drift_agent: checked 20 signals, drift_detected=True, retrain_flagged=True",
     "weather_report_agent: generated report (success)"
   ],
   "errors": [],
-  "saved_at": "2026-12-23T19:53:34.463272+00:00"
+  "saved_at": "2026-12-24T00:07:42.391569+00:00"
 }
