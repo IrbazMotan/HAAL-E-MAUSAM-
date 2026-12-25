@@ -1,31 +1,31 @@
 {
-  "run_id": "run_20261225_173542_a6a9b",
+  "run_id": "run_20261225_224143_69d45",
   "run_mode": "hourly",
-  "run_timestamp": "2026-12-25T17:35:42.014103+00:00",
+  "run_timestamp": "2026-12-25T22:41:43.198839+00:00",
   "force_report": false,
   "sync_hopsworks": true,
   "trigger_retrain_subprocess": false,
-  "feature_timestamp": "2026-12-25T17:00:00+00:00",
-  "target_timestamp": "2026-12-26T17:00:00+00:00",
+  "feature_timestamp": "2026-12-25T22:00:00+00:00",
+  "target_timestamp": "2026-12-26T22:00:00+00:00",
   "current_observations": {
-    "us_aqi": 92.0,
-    "temperature_2m": 17.6,
+    "us_aqi": 93.0,
+    "temperature_2m": 13.0,
     "precipitation": 0.0,
     "precipitation_probability": 0.0,
-    "relative_humidity_2m": 37.0,
+    "relative_humidity_2m": 29.0,
     "uv_index": 0.0,
-    "wind_speed_10m": 6.0,
-    "wind_direction_10m": 307.0
+    "wind_speed_10m": 15.4,
+    "wind_direction_10m": 333.0
   },
   "forecasts": {
-    "us_aqi": 95.0,
-    "temperature_2m": 18.0,
+    "us_aqi": 94.0,
+    "temperature_2m": 13.5,
     "precipitation": 0.0,
-    "precipitation_probability": 0.2,
-    "relative_humidity_2m": 40.2,
+    "precipitation_probability": 0.1,
+    "relative_humidity_2m": 38.4,
     "uv_index": 0.01,
-    "wind_speed_10m": 7.6,
-    "wind_direction_10m": 357.0
+    "wind_speed_10m": 10.9,
+    "wind_direction_10m": 19.0
   },
   "forecast_models": {
     "us_aqi": {
@@ -84,35 +84,35 @@
   "has_new_alert": false,
   "drift_events": [
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_us_aqi_ebad42",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_us_aqi_9af232",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "us_aqi",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.8599,
+      "score": 4.8442,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=123.71 vs train mean=93.13 (n=168h)"
+      "details": "Live mean=122.24 vs train mean=93.13 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_us_aqi_15f855",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_us_aqi_ff5c0f",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "us_aqi",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.6547,
+      "score": 0.654,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=4.442e-63 (alpha=0.01, n_live=168)"
+      "details": "p-value=6.341e-63 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_temperature_2m_eebd49",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_temperature_2m_a1c664",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "temperature_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -120,12 +120,12 @@
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=20.17 vs train mean=26.54 (n=168h)"
+      "details": "Live mean=20.08 vs train mean=26.54 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_temperature_2m_d20d01",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_temperature_2m_c5e14d",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "temperature_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -136,35 +136,35 @@
       "details": "p-value=1.729e-50 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_relative_humidity_2m_a7d9f1",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_relative_humidity_2m_1020ca",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 1.3279,
+      "score": 1.3967,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=45.64 vs train mean=67.11 (n=168h)"
+      "details": "Live mean=44.88 vs train mean=67.11 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_relative_humidity_2m_caaa56",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_relative_humidity_2m_c0f7a2",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.4774,
+      "score": 0.4952,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=5.411e-32 (alpha=0.01, n_live=168)"
+      "details": "p-value=1.536e-34 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_precipitation_8d16ee",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_precipitation_b6f12b",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -175,9 +175,9 @@
       "details": "Live mean=0.00 vs train mean=0.03 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_precipitation_9d5340",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_precipitation_bdf6c4",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -188,9 +188,9 @@
       "details": "p-value=0.72 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_precipitation_probability_a8576d",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_precipitation_probability_9d55c6",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "precipitation_probability",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -201,9 +201,9 @@
       "details": "Live mean=1.67 vs train mean=4.48 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_precipitation_probability_704305",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_precipitation_probability_09c8a3",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "precipitation_probability",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -214,9 +214,9 @@
       "details": "p-value=0.0009461 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_uv_index_849602",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_uv_index_16379d",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -227,9 +227,9 @@
       "details": "Live mean=1.13 vs train mean=1.70 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_uv_index_64b90d",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_uv_index_2e6d88",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -240,61 +240,61 @@
       "details": "p-value=0.0009203 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_wind_speed_10m_42afc6",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_wind_speed_10m_1b5678",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 4.6898,
+      "score": 4.0489,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=7.21 vs train mean=15.41 (n=168h)"
+      "details": "Live mean=7.37 vs train mean=15.41 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_wind_speed_10m_682cab",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_wind_speed_10m_5ea170",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.6565,
+      "score": 0.6387,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=1.757e-63 (alpha=0.01, n_live=168)"
+      "details": "p-value=1.119e-59 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_pm2_5_9ea2a4",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_pm2_5_7b36da",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "pm2_5",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 1.9335,
+      "score": 1.9486,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=45.55 vs train mean=30.69 (n=168h)"
+      "details": "Live mean=44.89 vs train mean=30.69 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_pm2_5_b20f21",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_pm2_5_dfacd4",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "pm2_5",
       "drift_type": "data_drift",
       "detector": "KS_test",
-      "score": 0.4231,
+      "score": 0.429,
       "threshold": 0.2,
       "drifted": true,
       "action_taken": "alert_and_monitor",
-      "details": "p-value=6.001e-25 (alpha=0.01, n_live=168)"
+      "details": "p-value=1.136e-25 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_pressure_msl_17cbf9",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_pressure_msl_fa1b67",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "pressure_msl",
       "drift_type": "data_drift",
       "detector": "PSI",
@@ -302,12 +302,12 @@
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=1017.89 vs train mean=1008.61 (n=168h)"
+      "details": "Live mean=1017.87 vs train mean=1008.61 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_pressure_msl_fd2972",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_pressure_msl_43dae1",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "pressure_msl",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -318,22 +318,22 @@
       "details": "p-value=3.192e-103 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_psi_dew_point_2m_3bd7bd",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_psi_dew_point_2m_7f7f8a",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "dew_point_2m",
       "drift_type": "data_drift",
       "detector": "PSI",
-      "score": 5.1741,
+      "score": 5.2462,
       "threshold": 0.25,
       "drifted": true,
       "action_taken": "retrain_flagged",
-      "details": "Live mean=7.04 vs train mean=18.95 (n=168h)"
+      "details": "Live mean=6.70 vs train mean=18.95 (n=168h)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_data_ks_dew_point_2m_3071a1",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_data_ks_dew_point_2m_83a78c",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "dew_point_2m",
       "drift_type": "data_drift",
       "detector": "KS_test",
@@ -344,35 +344,35 @@
       "details": "p-value=5.781e-61 (alpha=0.01, n_live=168)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_us_aqi_21709e",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_us_aqi_ef03af",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "us_aqi",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
-      "score": 0.63,
+      "score": 0.6146,
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=9.343 vs Val RMSE=14.830 (n=14)"
+      "details": "Recent RMSE=9.114 vs Val RMSE=14.830 (n=15)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_temperature_2m_9fd043",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_temperature_2m_2adc08",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "temperature_2m",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
-      "score": 0.5285,
+      "score": 0.6948,
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=0.666 vs Val RMSE=1.260 (n=14)"
+      "details": "Recent RMSE=0.876 vs Val RMSE=1.260 (n=15)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_precipitation_4c03f8",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_precipitation_93178c",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "precipitation",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
@@ -380,71 +380,71 @@
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=0.000 vs Val RMSE=0.374 (n=14)"
+      "details": "Recent RMSE=0.000 vs Val RMSE=0.374 (n=15)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_precipitation_probability_439d48",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_precipitation_probability_03cd95",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "precipitation_probability",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
-      "score": 0.0739,
+      "score": 0.0714,
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=0.686 vs Val RMSE=9.281 (n=14)"
+      "details": "Recent RMSE=0.663 vs Val RMSE=9.281 (n=15)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_relative_humidity_2m_8fd8da",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_relative_humidity_2m_f0c458",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "relative_humidity_2m",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
-      "score": 0.5257,
+      "score": 0.6134,
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=6.473 vs Val RMSE=12.312 (n=14)"
+      "details": "Recent RMSE=7.552 vs Val RMSE=12.312 (n=15)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_uv_index_8e1827",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_uv_index_0863ba",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "uv_index",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
-      "score": 0.1703,
+      "score": 0.1645,
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=0.058 vs Val RMSE=0.340 (n=14)"
+      "details": "Recent RMSE=0.056 vs Val RMSE=0.340 (n=15)"
     },
     {
-      "event_id": "run_20261225_173542_a6a9b_model_rmse_wind_speed_10m_13ac3c",
-      "run_id": "run_20261225_173542_a6a9b",
-      "timestamp": "2026-12-25T17:35:46.034111+00:00",
+      "event_id": "run_20261225_224143_69d45_model_rmse_wind_speed_10m_4a9989",
+      "run_id": "run_20261225_224143_69d45",
+      "timestamp": "2026-12-25T22:41:47.310993+00:00",
       "metric": "wind_speed_10m",
       "drift_type": "model_drift",
       "detector": "RMSE_ratio",
-      "score": 0.6323,
+      "score": 0.8105,
       "threshold": 1.35,
       "drifted": false,
       "action_taken": "monitor",
-      "details": "Recent RMSE=2.096 vs Val RMSE=3.316 (n=14)"
+      "details": "Recent RMSE=2.688 vs Val RMSE=3.316 (n=15)"
     }
   ],
   "drift_detected": true,
   "retrain_triggered": true,
-  "retrain_reason": "Drift exceeded threshold: us_aqi (PSI=4.8599), us_aqi (KS_test=0.6547), temperature_2m (PSI=4.2632), temperature_2m (KS_test=0.5919), relative_humidity_2m (PSI=1.3279)",
+  "retrain_reason": "Drift exceeded threshold: us_aqi (PSI=4.8442), us_aqi (KS_test=0.654), temperature_2m (PSI=4.2632), temperature_2m (KS_test=0.5919), relative_humidity_2m (PSI=1.3967)",
   "weather_report_executed": false,
   "agent_calls": [],
   "execution_trace": [
-    "forecast_agent: produced 8 forecasts for 2026-12-26T17:00:00+00:00",
+    "forecast_agent: produced 8 forecasts for 2026-12-26T22:00:00+00:00",
     "alert_agent: 0 hazard rule(s) triggered",
     "drift_agent: checked 27 signals, drift_detected=True, retrain_flagged=True"
   ],
   "errors": [],
-  "saved_at": "2026-12-25T17:35:50.164986+00:00"
+  "saved_at": "2026-12-25T22:41:50.433966+00:00"
 }
