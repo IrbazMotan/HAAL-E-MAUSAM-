@@ -1,0 +1,41 @@
+{
+  "target": "precipitation",
+  "model_name": "lstm",
+  "family": "Deep Learning",
+  "version": 3,
+  "artifact_path": "models/registry/precipitation/v3/model.pt",
+  "features": [
+    "precipitation",
+    "precipitation_lag_1h",
+    "precipitation_lag_6h",
+    "precipitation_lag_24h",
+    "precipitation_roll_mean_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "pressure_msl",
+    "wind_speed_10m",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "cloud_cover",
+    "uv_index",
+    "us_aqi",
+    "pm2_5"
+  ],
+  "val_metrics": {
+    "rmse": 0.3744,
+    "mae": 0.0383,
+    "r2": 0.0938
+  },
+  "test_metrics": {
+    "rmse": 0.0496,
+    "mae": 0.0202,
+    "r2": 0.0291
+  },
+  "trained_at": "2026-12-25T07:36:16.836261+00:00",
+  "clip_min": 0.0,
+  "clip_max": 150.0
+}
