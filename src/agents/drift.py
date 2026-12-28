@@ -140,6 +140,19 @@ def run_drift_detection(
             matched = sub.join(obs_lookup[[metric]].rename(columns={metric: "actual"}), on="target_timestamp")
             matched = matched.dropna(subset=["forecast_value", "actual"])
             if len(matched) < MIN_EVAL_SAMPLES_FOR_MODEL_DRIFT:
+                events.append({
+                    "event_id": f"{run_id}_model_rmse_{metric}_{uuid.uuid4().hex[:6]}",
+                    "run_id": run_id,
+                    "timestamp": now_iso,
+                    "metric": metric,
+                    "drift_type": "model_drift",
+                    "detector": "RMSE_ratio",
+                    "score": 0.0,
+                    "threshold": MODEL_DRIFT_RATIO_THRESHOLD,
+                    "drifted": False,
+                    "action_taken": "insufficient_samples",
+                    "details": f"Matched realized forecasts n={len(matched)} < {MIN_EVAL_SAMPLES_FOR_MODEL_DRIFT}; waiting for target window.",
+                })
                 continue
             recent_rmse = float(root_mean_squared_error(matched["actual"], matched["forecast_value"]))
             ratio = recent_rmse / float(ref_rmse)
