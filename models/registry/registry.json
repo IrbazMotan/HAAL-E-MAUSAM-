@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T07:58:55.185060+00:00",
+  "updated_at": "2026-12-29T08:07:02.595372+00:00",
   "models": {
     "us_aqi": {
       "target": "us_aqi",
@@ -919,8 +919,8 @@
       "target": "wind_speed_10m",
       "model_name": "lightgbm",
       "family": "Classical ML",
-      "version": 3,
-      "artifact_path": "models/registry/wind_speed_10m/v3/model.joblib",
+      "version": 4,
+      "artifact_path": "models/registry/wind_speed_10m/v4/model.joblib",
       "features": [
         "temperature_2m",
         "relative_humidity_2m",
@@ -1165,16 +1165,16 @@
         "wind_dir_cos_roll_mean_24h"
       ],
       "val_metrics": {
-        "rmse": 3.308,
-        "mae": 2.4769,
-        "r2": 0.2909
+        "rmse": 3.3,
+        "mae": 2.4942,
+        "r2": 0.3018
       },
       "test_metrics": {
-        "rmse": 2.6952,
-        "mae": 2.0929,
-        "r2": 0.6418
+        "rmse": 2.7334,
+        "mae": 2.1332,
+        "r2": 0.632
       },
-      "trained_at": "2026-12-26T07:10:41.582810+00:00",
+      "trained_at": "2026-12-29T08:06:37.907966+00:00",
       "clip_min": 0.0,
       "clip_max": 150.0,
       "hopsworks_version": null
@@ -1183,8 +1183,8 @@
       "target": "wind_dir_sin",
       "model_name": "lightgbm",
       "family": "Classical ML",
-      "version": 3,
-      "artifact_path": "models/registry/wind_dir_sin/v3/model.joblib",
+      "version": 4,
+      "artifact_path": "models/registry/wind_dir_sin/v4/model.joblib",
       "features": [
         "temperature_2m",
         "relative_humidity_2m",
@@ -1429,16 +1429,16 @@
         "wind_dir_cos_roll_mean_24h"
       ],
       "val_metrics": {
-        "rmse": 0.4909,
-        "mae": 0.3462,
-        "r2": 0.517
+        "rmse": 0.4904,
+        "mae": 0.3436,
+        "r2": 0.518
       },
       "test_metrics": {
-        "rmse": 0.3374,
-        "mae": 0.2125,
-        "r2": 0.5243
+        "rmse": 0.3413,
+        "mae": 0.2106,
+        "r2": 0.5271
       },
-      "trained_at": "2026-12-28T07:58:47.818517+00:00",
+      "trained_at": "2026-12-29T08:06:50.739930+00:00",
       "clip_min": -1.0,
       "clip_max": 1.0,
       "hopsworks_version": null
@@ -1711,23 +1711,23 @@
   "wind_direction_circular_test_eval": [
     {
       "model_name": "naive_24h",
-      "mae_deg": 21.68,
-      "rmse_deg": 34.97
+      "mae_deg": 21.71,
+      "rmse_deg": 35.02
     },
     {
       "model_name": "sarimax",
-      "mae_deg": 29.33,
-      "rmse_deg": 44.36
+      "mae_deg": 30.08,
+      "rmse_deg": 44.49
     },
     {
       "model_name": "lightgbm",
-      "mae_deg": 19.47,
-      "rmse_deg": 31.75
+      "mae_deg": 19.59,
+      "rmse_deg": 32.18
     },
     {
       "model_name": "lstm",
-      "mae_deg": 21.43,
-      "rmse_deg": 34.21
+      "mae_deg": 20.04,
+      "rmse_deg": 32.48
     }
   ]
 }
