@@ -2,6 +2,8 @@
 
 **City:** Karachi, Pakistan (`24.8607°N, 67.0011°E`, `Asia/Karachi` / PKT)  
 **Horizon:** 24 hours ahead (`t + 24h`) across 6 weather & air-quality metrics  
+**Live Dashboard:** [https://haal-e-mausam.streamlit.app](https://haal-e-mausam.streamlit.app)  
+**Repository:** [https://github.com/IrbazMotan/HAAL-E-MAUSAM-](https://github.com/IrbazMotan/HAAL-E-MAUSAM-)  
 **Program:** 10Pearls SHINE Internship Cohort 10 (2026)
 
 ---
@@ -106,15 +108,31 @@ Using `shap.TreeExplainer` over the 800 most recent hours (champion LightGBM or 
 
 ---
 
-## 6. Agentic Reasoning Layer & Performance (`run_20261223_002614_9787e`)
+### Latest Live Champion Registry (Includes Automated `v2` / `v3` Promotions)
+
+| Target | Champion | Family | Version | Val RMSE | Test RMSE | Test R² |
+| :--- | :--- | :--- | :---: | ---: | ---: | ---: |
+| `us_aqi` | `lightgbm` | Classical ML | v1 | 14.8303 | 9.3191 | 0.6613 |
+| `temperature_2m` | `lightgbm` | Classical ML | v1 | 1.2603 | 0.8503 | 0.9110 |
+| `precipitation` | `lstm` | Deep Learning | **v3** | 0.3744 | 0.0496 | 0.0291 |
+| `precipitation_probability` | `lstm` | Deep Learning | v1 | 9.2806 | 7.4205 | -0.1108 |
+| `relative_humidity_2m` | `lightgbm` | Classical ML | **v3** | 12.3122 | 9.6766 | 0.7293 |
+| `uv_index` | `lstm` | Deep Learning | **v2** | 0.3402 | 0.4459 | 0.9670 |
+| `wind_speed_10m` | `lightgbm` | Classical ML | **v3** | 3.3080 | 2.6952 | 0.6418 |
+| `wind_dir_sin` | `lstm` | Deep Learning | **v2** | 0.4936 | 0.3308 | 0.5322 |
+| `wind_dir_cos` | `lightgbm` | Classical ML | **v3** | 0.3879 | 0.2972 | 0.7030 |
+
+## 6. Agentic Reasoning Layer & Live Production Performance
 
 All four agents execute inside a single compiled LangGraph `StateGraph` (`src/agents/graph.py`):
 `START → forecast_agent → alert_agent → drift_agent → [conditional] → weather_report_agent → END`
 
-- **Forecast Agent:** Loaded both Classical ML (`lightgbm`/`ridge` v1) and Deep Learning PyTorch (`lstm` v2) champions to produce 8 forecasts for `2026-12-01 18:00 UTC` (`us_aqi=116`, `temperature_2m=22.9°C`, `precipitation=0.0 mm`, `precipitation_probability=0.1%`, `relative_humidity_2m=43.5%`, `uv_index=0.0`, `wind_speed_10m=9.7 km/h`, `wind_direction_10m=14°`) and logged them to `data/store/forecast_ledger.parquet`.
-- **Alert Agent:** Deterministic rules across all 6 metrics fired **1 watch alert** (`us_aqi = 116 >= 101`, *Unhealthy Air Quality for Sensitive Groups*) with tailored advisories for general public, sensitive groups, and outdoor workers.
-- **Drift Agent:** Ran **20 checks** (PSI + 2-sample KS-test across 10 core features) comparing the late-November winter tail against the full multi-season training distribution. Correctly flagged seasonal **data drift** (`drift_detected=True`, `retrain_flagged=True`). Model drift checks activate automatically once `>= 12` realized forecasts accumulate in the Forecast Ledger.
-- **Weather Report Agent & LLM Call / Failure Logging:** Because `GROQ_API_KEY` is not yet configured in `.env`, both Alert and Weather Report agents cleanly invoked their **deterministic fallback templates**, recording `status="fallback"` entries in `agent_call_log.parquet` (surfaced in the dashboard's **Failure / Fallback Log** tab). Adding a Groq key switches calls seamlessly to `llama-3.3-70b-versatile` with `llama-3.1-8b-instant` secondary retry.
+**Cumulative live production snapshot (`run_20261227_233920_90984`, feature store updated through `2026-12-27 23:00 UTC`):**
+- **Feature Store:** **`38,544`** hourly rows (`2022-08-05` → `2026-12-27 23:00 UTC`).
+- **Forecast Agent:** **`240`** forecasts logged across **`30`** automated runs (`forecast_ledger.parquet`).
+- **Alert Agent:** Deterministic rules across all 6 metrics fired **`13`** alerts (`alerts_log.parquet`), with tailored guidance for the general public, sensitive groups, and outdoor workers.
+- **Drift Agent:** **`691`** total drift checks logged (`600` `data_drift` + **`91` `model_drift`**, `478` flagged across seasonal shifts and validation-ratio monitoring).
+- **Weather Report Agent & LLM Call / Failure Log:** **`32`** total LLM calls logged — **`25` `success`**, **`4` `fallback`** (pre-key runs), and **`3` `error`** (2× initial `llama-3.1-8b-instant` 404 before switching to `openai/gpt-oss-120b` / `openai/gpt-oss-20b`, 1× empty completion fallback). Every non-success call is explicitly preserved in `agent_call_log.parquet` and surfaced in the dashboard's **Drift & Logs → Failure / Fallback Log** tab.
 
 ---
 
@@ -130,5 +148,5 @@ All four agents execute inside a single compiled LangGraph `StateGraph` (`src/ag
 
 ## 8. Verification
 
-- **Unit & integration tests:** `pytest tests -v` — **8/8 passed** (physical range validation, fusion/imputation, 24h target shift, all-6-metric hazard rules, PSI shift detection, model drift detection, LLM fallback logging, LangGraph compilation).
+- **Unit, integration & acceptance tests:** `pytest tests -v` — **17/17 passed** (`tests/test_acceptance.py`: 9/9 `TC01–TC10`, `tests/test_agentweather.py`: 8/8 unit & integration tests).
 - **CI/CD automation:** `.github/workflows/hourly_ingest.yml` (hourly ingestion + agents) and `.github/workflows/daily_training.yml` (daily & drift-triggered retraining + EDA/SHAP + report).
