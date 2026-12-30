@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T08:07:02.595372+00:00",
+  "updated_at": "2026-12-30T07:50:09.428878+00:00",
   "models": {
     "us_aqi": {
       "target": "us_aqi",
@@ -878,8 +878,8 @@
       "target": "uv_index",
       "model_name": "lstm",
       "family": "Deep Learning",
-      "version": 2,
-      "artifact_path": "models/registry/uv_index/v2/model.pt",
+      "version": 3,
+      "artifact_path": "models/registry/uv_index/v3/model.pt",
       "features": [
         "uv_index",
         "uv_index_lag_1h",
@@ -901,16 +901,16 @@
         "pm2_5"
       ],
       "val_metrics": {
-        "rmse": 0.3402,
-        "mae": 0.1198,
-        "r2": 0.9754
+        "rmse": 0.3332,
+        "mae": 0.1157,
+        "r2": 0.9766
       },
       "test_metrics": {
-        "rmse": 0.4459,
-        "mae": 0.1866,
-        "r2": 0.967
+        "rmse": 0.4414,
+        "mae": 0.1861,
+        "r2": 0.9671
       },
-      "trained_at": "2026-12-24T07:19:09.308980+00:00",
+      "trained_at": "2026-12-30T07:49:49.516705+00:00",
       "clip_min": 0.0,
       "clip_max": 15.0,
       "hopsworks_version": null
@@ -1711,23 +1711,23 @@
   "wind_direction_circular_test_eval": [
     {
       "model_name": "naive_24h",
-      "mae_deg": 21.71,
-      "rmse_deg": 35.02
+      "mae_deg": 21.69,
+      "rmse_deg": 34.99
     },
     {
       "model_name": "sarimax",
-      "mae_deg": 30.08,
-      "rmse_deg": 44.49
+      "mae_deg": 29.41,
+      "rmse_deg": 42.83
     },
     {
       "model_name": "lightgbm",
-      "mae_deg": 19.59,
-      "rmse_deg": 32.18
+      "mae_deg": 19.35,
+      "rmse_deg": 31.81
     },
     {
       "model_name": "lstm",
-      "mae_deg": 20.04,
-      "rmse_deg": 32.48
+      "mae_deg": 20.42,
+      "rmse_deg": 32.77
     }
   ]
 }
