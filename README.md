@@ -3,6 +3,11 @@
 **Agentic Multi-Metric Weather & AQI Forecasting System — Karachi, Pakistan**  
 *10Pearls SHINE Internship Cohort 10 (2026)*
 
+- **Live Dashboard (Streamlit Community Cloud):** [https://haal-e-mausam.streamlit.app](https://haal-e-mausam.streamlit.app)
+- **Technical Report:** [REPORT.md](REPORT.md)
+- **GitHub Repository:** [https://github.com/IrbazMotan/HAAL-E-MAUSAM-](https://github.com/IrbazMotan/HAAL-E-MAUSAM-)
+- **Automated CI/CD:** [.github/workflows/hourly_ingest.yml](.github/workflows/hourly_ingest.yml) · [.github/workflows/daily_training.yml](.github/workflows/daily_training.yml)
+
 AgentWeather predicts **six core weather and air-quality metrics 24 hours ahead** using a multi-family ML pipeline, a Hopsworks-backed Feature Store & Model Registry (with local Parquet mirror), a **LangGraph 4-agent reasoning layer**, GitHub Actions CI/CD automation, SHAP explainability, and a broadcast-style **Streamlit dashboard**.
 
 ---
