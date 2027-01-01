@@ -33,7 +33,7 @@ from src.config import (
 from src.storage.feature_store import FeatureStoreClient
 
 st.set_page_config(
-    page_title="AgentWeather | Karachi 24h Forecast",
+    page_title="Haal-e-Mausam | Karachi 24h Forecast",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -451,8 +451,8 @@ eval_df: pd.DataFrame = data["eval_df"]
 # SIDEBAR
 # ==========================================
 with st.sidebar:
-    st.markdown('<div class="sb-brand">AgentWeather</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="sb-sub">Haal-e-Mausam · {CITY_NAME}, {COUNTRY}</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sb-brand">Haal-e-Mausam</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sb-sub">Karachi, {COUNTRY}</div>', unsafe_allow_html=True)
     st.divider()
 
     st.markdown('<div class="sb-section">System Status</div>', unsafe_allow_html=True)
@@ -521,8 +521,8 @@ st.markdown(
     f"""
     <div class="hero-banner">
       <div class="hero-eyebrow"><span class="live-dot"></span> LIVE &nbsp;·&nbsp; {CITY_NAME.upper()}, {COUNTRY.upper()} &nbsp;·&nbsp; 24H HORIZON</div>
-      <div class="hero-title">AgentWeather — {CITY_NAME} Weather &amp; AQI Forecast</div>
-      <div class="hero-desc">Haal-e-Mausam · Automated Multi-Metric Forecasting &amp; LangGraph Agentic Reasoning</div>
+      <div class="hero-title">Haal-e-Mausam — {CITY_NAME} Weather &amp; AQI Forecast</div>
+      <div class="hero-desc">Automated Multi-Metric Forecasting &amp; LangGraph Agentic Reasoning</div>
       <div class="hero-meta-row">
         <span class="hero-pill"><b>Observed:</b> {_fmt_local(feat_ts_str)}</span>
         <span class="hero-pill"><b>Valid:</b> {_fmt_local(target_ts_str)}</span>
