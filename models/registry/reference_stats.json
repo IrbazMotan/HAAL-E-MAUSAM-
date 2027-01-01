@@ -1,5 +1,5 @@
 {
-  "created_at": "2027-01-01T08:04:20.842335+00:00",
+  "created_at": "2027-01-01T12:06:57.963311+00:00",
   "train_rows": 26983,
   "features": {
     "us_aqi": {
@@ -15310,14 +15310,14 @@
     }
   },
   "validation_rmse": {
-    "us_aqi": 14.8303,
-    "temperature_2m": 1.2603,
-    "precipitation": 0.3744,
-    "precipitation_probability": 9.2806,
-    "relative_humidity_2m": 12.3122,
-    "uv_index": 0.3332,
-    "wind_speed_10m": 3.3,
-    "wind_dir_sin": 0.4904,
-    "wind_dir_cos": 0.3879
+    "us_aqi": 15.9298,
+    "temperature_2m": 1.3579,
+    "precipitation": 0.3779,
+    "precipitation_probability": 10.1886,
+    "relative_humidity_2m": 12.9835,
+    "uv_index": 0.3431,
+    "wind_speed_10m": 3.3267,
+    "wind_dir_sin": 0.4933,
+    "wind_dir_cos": 0.3924
   }
 }

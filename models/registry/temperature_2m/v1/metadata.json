@@ -1,6 +1,6 @@
 {
   "target": "temperature_2m",
-  "model_name": "lightgbm",
+  "model_name": "random_forest",
   "family": "Classical ML",
   "version": 1,
   "artifact_path": "models/registry/temperature_2m/v1/model.joblib",
@@ -248,16 +248,16 @@
     "wind_dir_cos_roll_mean_24h"
   ],
   "val_metrics": {
-    "rmse": 1.2603,
-    "mae": 0.8645,
-    "r2": 0.9273
+    "rmse": 1.3579,
+    "mae": 0.9374,
+    "r2": 0.9194
   },
   "test_metrics": {
-    "rmse": 0.8503,
-    "mae": 0.5787,
-    "r2": 0.911
+    "rmse": 0.9773,
+    "mae": 0.666,
+    "r2": 0.9404
   },
-  "trained_at": "2026-12-23T04:24:19.563636+00:00",
+  "trained_at": "2027-01-01T12:02:54.567955+00:00",
   "clip_min": -5.0,
   "clip_max": 55.0
 }

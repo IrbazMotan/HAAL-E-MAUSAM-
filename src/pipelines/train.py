@@ -3,7 +3,7 @@
 Trains and evaluates ONE model from each of THREE distinct families (+ naive baseline) for every target (24h ahead):
 1. Naive Baseline (`naive_24h`): persistence value `y_hat(t+24) = y(t)`
 2. Statistical (`sarimax`): statsmodels SARIMAX with exogenous diurnal harmonics & lag terms
-3. Classical ML (`lightgbm`): LightGBM LGBMRegressor with early stopping
+3. Classical ML (`random_forest`): scikit-learn RandomForestRegressor with median imputation
 4. Deep Learning (`lstm`): PyTorch 2-layer sequence-to-one LSTM (24h input window -> t+24)
 
 Strict chronological time-based split (70% train / 15% val / 15% test) with 24h embargo gaps
@@ -30,9 +30,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from lightgbm import LGBMRegressor, early_stopping
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 
@@ -518,30 +519,26 @@ def run_training(sync_hopsworks: bool = True, skip_lstm: bool = False) -> Dict[s
         X_val = val_df[usable_features]
         X_test = test_df[usable_features]
 
-        # --- Model 3: Classical ML — LightGBM ---
-        lgbm = LGBMRegressor(
-            n_estimators=450,
-            learning_rate=0.04,
-            num_leaves=31,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            min_child_samples=40,
-            random_state=42,
-            n_jobs=-1,
-            verbose=-1,
-        )
-        lgbm.fit(
-            X_train,
-            y_train,
-            eval_set=[(X_val, y_val)],
-            callbacks=[early_stopping(stopping_rounds=35, verbose=False)],
-        )
+        # --- Model 3: Classical ML — Random Forest ---
+        rf_train_n = min(len(X_train), 14000)
+        rf_pipe = Pipeline([
+            ("imputer", SimpleImputer(strategy="median")),
+            ("model", RandomForestRegressor(
+                n_estimators=100,
+                max_depth=12,
+                min_samples_leaf=8,
+                max_features="sqrt",
+                random_state=42,
+                n_jobs=-1,
+            )),
+        ])
+        rf_pipe.fit(X_train.iloc[-rf_train_n:], y_train[-rf_train_n:])
         candidates.append({
-            "model_name": "lightgbm",
+            "model_name": "random_forest",
             "family": "Classical ML",
-            "artifact": lgbm,
-            "val_pred": _clip(lgbm.predict(X_val)),
-            "test_pred": _clip(lgbm.predict(X_test)),
+            "artifact": rf_pipe,
+            "val_pred": _clip(rf_pipe.predict(X_val)),
+            "test_pred": _clip(rf_pipe.predict(X_test)),
             "features": usable_features,
         })
 
@@ -642,12 +639,12 @@ def run_training(sync_hopsworks: bool = True, skip_lstm: bool = False) -> Dict[s
                 with open(model_dir / "metadata.json", "w", encoding="utf-8") as f:
                     json.dump(meta_record, f, indent=2)
 
-                # Optionally save reference LightGBM or Ridge for SHAP if winner is LSTM/SARIMAX
+                # Save reference Random Forest for SHAP explainability (works for LSTM/SARIMAX winners too)
                 for cand in candidates:
-                    if cand["model_name"] == "lightgbm":
+                    if cand["model_name"] == "random_forest":
                         joblib.dump(
                             {"model": cand["artifact"], "features": cand["features"]},
-                            REGISTRY_DIR / target / "shap_surrogate_lgbm.joblib",
+                            REGISTRY_DIR / target / "shap_surrogate_rf.joblib",
                         )
 
                 if sync_hopsworks:

@@ -66,29 +66,24 @@ Models were evaluated using a **chronological 70% / 15% / 15% split** with **24-
 **One model per family (+ required naive baseline):**
 - **Baseline:** `naive_24h` (persistence `y(t)`)
 - **Statistical:** `sarimax` (`SARIMAX(1,0,1)` with exogenous diurnal/lag regressors)
-- **Classical ML:** `lightgbm` (LightGBM `LGBMRegressor` with early stopping)
+- **Classical ML:** `random_forest` (scikit-learn `RandomForestRegressor` with median imputation)
 - **Deep Learning:** `lstm` (PyTorch 2-layer sequence-to-one LSTM, 24h input window, `torch-2.16.0+cpu`)
 
 ### Promoted Champion Models (Selected by Lowest Validation RMSE)
 
 | Target | Champion (`v1`) | Family | Val RMSE | Naive Val RMSE | Test RMSE | Test MAE | Test R² |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| `us_aqi` | `lightgbm` | Classical ML | **14.8303** | 18.7965 | 9.3191 | 6.4673 | **0.6613** |
-| `temperature_2m` | `lightgbm` | Classical ML | **1.2603** | 1.3393 | 0.8503 | 0.5787 | **0.9110** |
-| `precipitation` | `lstm` | Deep Learning | **0.5358** | 0.7481 | 0.0553 | 0.0285 | -0.2035 |
-| `precipitation_probability` | `lstm` | Deep Learning | **9.2806** | 12.4083 | 7.4205 | 3.2871 | -0.1108 |
-| `relative_humidity_2m` | `lightgbm` | Classical ML | **12.3595** | 13.1999 | 8.8769 | 5.8569 | **0.7419** |
-| `uv_index` | `lstm` | Deep Learning | **0.3884** | 0.4412 | 0.4412 | 0.1852 | **0.9698** |
-| `wind_speed_10m` | `lstm` | Deep Learning | **3.4295** | 3.8392 | 2.9127 | 2.2785 | **0.5451** |
-| `wind_dir_sin` | `lightgbm` | Classical ML | **0.4960** | 0.5516 | 0.2635 | 0.1641 | **0.5538** |
-| `wind_dir_cos` | `lightgbm` | Classical ML | **0.3939** | 0.4621 | 0.2797 | 0.2061 | **0.6796** |
+| `us_aqi` | `lstm` | Deep Learning | **15.9298** | 19.1952 | 11.2946 | 7.7709 | **0.6555** |
+| `temperature_2m` | `random_forest` | Classical ML | **1.3579** | 1.3657 | 0.9773 | 0.6660 | **0.9404** |
+| `precipitation` | `lstm` | Deep Learning | **0.3779** | 0.5354 | 0.0620 | 0.0277 | -0.5214 |
+| `precipitation_probability` | `lstm` | Deep Learning | **10.1886** | 13.4852 | 5.4029 | 2.1021 | 0.1044 |
+| `relative_humidity_2m` | `lstm` | Deep Learning | **12.9835** | 13.4906 | 9.6164 | 6.5377 | **0.7623** |
+| `uv_index` | `lstm` | Deep Learning | **0.3431** | 0.4155 | 0.4296 | 0.1845 | **0.9687** |
+| `wind_speed_10m` | `random_forest` | Classical ML | **3.3267** | 3.7751 | 2.8148 | 2.1912 | **0.6082** |
+| `wind_dir_sin` | `lstm` | Deep Learning | **0.4933** | 0.5509 | 0.3461 | 0.2312 | **0.5558** |
+| `wind_dir_cos` | `lstm` | Deep Learning | **0.3924** | 0.4604 | 0.3158 | 0.2378 | **0.6770** |
 
-Across the 9 targets, **Classical ML (`lightgbm`)** won **5** targets and **Deep Learning (`lstm`)** won **4** targets — every promoted champion strictly beat the `naive_24h` baseline on validation RMSE.
-
-**Circular Wind Direction Test Error (`wind_direction_10m` reconstructed via `atan2`):**
-- `lightgbm`: **15.98° MAE / 25.75° RMSE** (vs. `lstm` 16.84° / 26.50°, `naive_24h` 18.36° / 28.71°, `sarimax` 24.51° / 38.96°)
-
-Every promoted champion strictly outperformed the `naive_24h` persistence baseline on validation RMSE. For rare, zero-inflated `precipitation` (`6.52%` rain hours), tree ensembles reduced RMSE by ~28% vs. persistence on validation even though R² remains near zero on sparse test rain events.
+Every promoted champion strictly outperformed the `naive_24h` persistence baseline on validation RMSE (**Deep Learning `lstm`** won 7/9 targets; **Classical ML `random_forest`** won 2/9 targets).
 
 ---
 

@@ -1,37 +1,37 @@
 target,model_name,family,val_rmse,val_mae,val_r2,test_rmse,test_mae,test_r2,train_rows,val_rows,test_rows,is_best_in_run,promoted
 us_aqi,naive_24h,Baseline,19.1952,13.768,0.3619,13.9042,9.2716,0.4779,26983,5758,5759,False,False
-us_aqi,sarimax,Statistical,24.8441,20.2429,-0.0689,19.3096,15.0624,-0.0069,26983,5758,5759,False,False
-us_aqi,lightgbm,Classical ML,15.1353,11.1757,0.6033,10.6692,7.2804,0.6926,26983,5758,5759,True,False
-us_aqi,lstm,Deep Learning,15.9298,11.6264,0.5606,11.2946,7.7709,0.6555,26983,5758,5759,False,False
+us_aqi,sarimax,Statistical,24.8527,20.2479,-0.0696,19.3169,15.0678,-0.0076,26983,5758,5759,False,False
+us_aqi,random_forest,Classical ML,16.315,11.7881,0.539,11.1331,7.4611,0.6653,26983,5758,5759,False,False
+us_aqi,lstm,Deep Learning,15.9298,11.6264,0.5606,11.2946,7.7709,0.6555,26983,5758,5759,True,True
 temperature_2m,naive_24h,Baseline,1.3657,0.9325,0.9184,0.972,0.6518,0.9411,26983,5758,5759,False,False
-temperature_2m,sarimax,Statistical,5.4815,4.5494,-0.3139,3.0413,1.7838,0.4232,26983,5758,5759,False,False
-temperature_2m,lightgbm,Classical ML,1.2964,0.8993,0.9265,0.9023,0.6177,0.9492,26983,5758,5759,True,False
+temperature_2m,sarimax,Statistical,5.4646,4.5353,-0.3058,3.0314,1.7781,0.427,26983,5758,5759,False,False
+temperature_2m,random_forest,Classical ML,1.3579,0.9374,0.9194,0.9773,0.666,0.9404,26983,5758,5759,True,True
 temperature_2m,lstm,Deep Learning,1.3717,0.9664,0.9177,1.0137,0.7299,0.9359,26983,5758,5759,False,False
 precipitation,naive_24h,Baseline,0.5354,0.0511,-0.8613,0.0629,0.0164,-0.5657,26983,5758,5759,False,False
 precipitation,sarimax,Statistical,0.3946,0.0486,-0.0111,0.0811,0.0522,-1.6074,26983,5758,5759,False,False
-precipitation,lightgbm,Classical ML,0.391,0.0566,0.0071,0.0543,0.0304,-0.1661,26983,5758,5759,False,False
-precipitation,lstm,Deep Learning,0.3779,0.043,0.0725,0.062,0.0277,-0.5214,26983,5758,5759,True,False
+precipitation,random_forest,Classical ML,0.392,0.0515,0.0021,0.0531,0.022,-0.1168,26983,5758,5759,False,False
+precipitation,lstm,Deep Learning,0.3779,0.043,0.0725,0.062,0.0277,-0.5214,26983,5758,5759,True,True
 precipitation_probability,naive_24h,Baseline,13.4852,4.1379,-0.7494,5.7116,1.4704,-0.0009,16349,3480,3480,False,False
 precipitation_probability,sarimax,Statistical,10.5137,2.567,-0.0634,5.8289,1.2511,-0.0424,16349,3480,3480,False,False
-precipitation_probability,lightgbm,Classical ML,10.0362,4.9941,0.031,5.6411,3.5859,0.0237,16349,3480,3480,True,False
-precipitation_probability,lstm,Deep Learning,10.1887,3.4014,0.0013,5.4032,2.1024,0.1043,16349,3480,3480,False,False
+precipitation_probability,random_forest,Classical ML,10.4131,4.4592,-0.0431,5.093,2.118,0.2042,16349,3480,3480,False,False
+precipitation_probability,lstm,Deep Learning,10.1886,3.4013,0.0013,5.4029,2.1021,0.1044,16349,3480,3480,True,True
 relative_humidity_2m,naive_24h,Baseline,13.4906,9.3282,0.6382,10.287,6.1672,0.728,26983,5758,5759,False,False
-relative_humidity_2m,sarimax,Statistical,19.1498,14.9245,0.271,14.9544,9.3766,0.4252,26983,5758,5759,False,False
-relative_humidity_2m,lightgbm,Classical ML,12.5441,9.6062,0.6872,9.2673,6.2027,0.7792,26983,5758,5759,True,False
-relative_humidity_2m,lstm,Deep Learning,12.9835,10.1108,0.6649,9.6164,6.5377,0.7623,26983,5758,5759,False,False
+relative_humidity_2m,sarimax,Statistical,16.6672,13.2354,0.4477,12.8489,8.3905,0.5756,26983,5758,5759,False,False
+relative_humidity_2m,random_forest,Classical ML,13.1475,10.0715,0.6564,9.5189,6.3376,0.7671,26983,5758,5759,False,False
+relative_humidity_2m,lstm,Deep Learning,12.9835,10.1108,0.6649,9.6164,6.5377,0.7623,26983,5758,5759,True,True
 uv_index,naive_24h,Baseline,0.4155,0.0952,0.9636,0.4945,0.1503,0.9585,26983,5758,5759,False,False
-uv_index,sarimax,Statistical,1.3004,1.1536,0.6435,1.0193,0.7399,0.8236,26983,5758,5759,False,False
-uv_index,lightgbm,Classical ML,0.3731,0.1115,0.9707,0.4152,0.161,0.9707,26983,5758,5759,False,False
-uv_index,lstm,Deep Learning,0.3431,0.12,0.9752,0.4296,0.1845,0.9687,26983,5758,5759,True,False
+uv_index,sarimax,Statistical,1.2991,1.1529,0.6442,1.0156,0.7369,0.8249,26983,5758,5759,False,False
+uv_index,random_forest,Classical ML,0.3762,0.1144,0.9702,0.409,0.1604,0.9716,26983,5758,5759,False,False
+uv_index,lstm,Deep Learning,0.3431,0.12,0.9752,0.4296,0.1845,0.9687,26983,5758,5759,True,True
 wind_speed_10m,naive_24h,Baseline,3.7751,2.7483,0.0814,3.1034,2.405,0.5237,26983,5758,5759,False,False
-wind_speed_10m,sarimax,Statistical,6.831,5.964,-2.0077,5.2014,4.2066,-0.3378,26983,5758,5759,False,False
-wind_speed_10m,lightgbm,Classical ML,3.3389,2.5206,0.2814,2.7451,2.1303,0.6274,26983,5758,5759,True,False
+wind_speed_10m,sarimax,Statistical,6.8661,5.9969,-2.0386,5.2372,4.2356,-0.3563,26983,5758,5759,False,False
+wind_speed_10m,random_forest,Classical ML,3.3267,2.5427,0.2867,2.8148,2.1912,0.6082,26983,5758,5759,True,True
 wind_speed_10m,lstm,Deep Learning,3.425,2.5971,0.2439,3.0426,2.359,0.5422,26983,5758,5759,False,False
 wind_dir_sin,naive_24h,Baseline,0.5509,0.3243,0.3901,0.3945,0.2112,0.4229,26983,5758,5759,False,False
-wind_dir_sin,sarimax,Statistical,0.9831,0.7096,-0.9419,0.6723,0.451,-0.6759,26983,5758,5759,False,False
-wind_dir_sin,lightgbm,Classical ML,0.4972,0.3509,0.5032,0.3379,0.212,0.5766,26983,5758,5759,False,False
-wind_dir_sin,lstm,Deep Learning,0.4933,0.3639,0.5111,0.3461,0.2312,0.5558,26983,5758,5759,True,False
+wind_dir_sin,sarimax,Statistical,0.9831,0.7096,-0.9419,0.6722,0.451,-0.6758,26983,5758,5759,False,False
+wind_dir_sin,random_forest,Classical ML,0.5017,0.3648,0.4943,0.3495,0.2189,0.5471,26983,5758,5759,False,False
+wind_dir_sin,lstm,Deep Learning,0.4933,0.3639,0.5111,0.3461,0.2312,0.5558,26983,5758,5759,True,True
 wind_dir_cos,naive_24h,Baseline,0.4604,0.3135,0.4207,0.3509,0.2362,0.6011,26983,5758,5759,False,False
-wind_dir_cos,sarimax,Statistical,0.5612,0.4232,0.1393,0.3748,0.2679,0.5449,26983,5758,5759,False,False
-wind_dir_cos,lightgbm,Classical ML,0.3914,0.2949,0.5812,0.2968,0.2149,0.7147,26983,5758,5759,True,False
-wind_dir_cos,lstm,Deep Learning,0.3924,0.3006,0.5791,0.3158,0.2378,0.677,26983,5758,5759,False,False
+wind_dir_cos,sarimax,Statistical,0.5612,0.4232,0.1392,0.3748,0.2679,0.5449,26983,5758,5759,False,False
+wind_dir_cos,random_forest,Classical ML,0.4116,0.3155,0.5369,0.3047,0.2267,0.6992,26983,5758,5759,False,False
+wind_dir_cos,lstm,Deep Learning,0.3924,0.3006,0.5791,0.3158,0.2378,0.677,26983,5758,5759,True,True

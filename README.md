@@ -46,7 +46,7 @@ Open-Meteo Weather / Forecast / Air Quality APIs (+ optional live AQICN)
 [3] Multi-Family Training Pipeline  (src/pipelines/train.py)
        ├─ Baseline: Naive 24h Persistence (`naive_24h`)
        ├─ Statistical: SARIMAX (`sarimax`)
-       ├─ Classical ML: LightGBM (`lightgbm`)
+       ├─ Classical ML: Random Forest (`random_forest`)
        ├─ Deep Learning: PyTorch 2-layer LSTM (`lstm`)
        └─ Champion gate: promotes ONLY if validation RMSE improves
        │

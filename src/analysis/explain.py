@@ -45,19 +45,26 @@ def run_shap_explanations(sample_size: int = 800) -> Dict:
         if target_col not in df.columns:
             continue
 
-        # Load champion LightGBM if it is the winner, else surrogate LightGBM trained on same split
-        surrogate_path = REGISTRY_DIR / target / "shap_surrogate_lgbm.joblib"
+        # Load champion Random Forest if it is the winner, else surrogate Random Forest trained on same split
+        surrogate_rf = REGISTRY_DIR / target / "shap_surrogate_rf.joblib"
+        surrogate_lgbm = REGISTRY_DIR / target / "shap_surrogate_lgbm.joblib"
         model_info = registry["models"].get(target)
         model = None
         features: List[str] = []
         explainer_source = "champion"
 
-        if surrogate_path.exists():
-            bundle = joblib.load(surrogate_path)
+        if surrogate_rf.exists():
+            bundle = joblib.load(surrogate_rf)
+            loaded = bundle["model"]
+            model = loaded.named_steps["model"] if hasattr(loaded, "named_steps") else loaded
+            features = bundle["features"]
+            explainer_source = "random_forest_champion" if (model_info and model_info["model_name"] == "random_forest") else "random_forest_surrogate"
+        elif surrogate_lgbm.exists():
+            bundle = joblib.load(surrogate_lgbm)
             model = bundle["model"]
             features = bundle["features"]
             explainer_source = "lightgbm_champion" if (model_info and model_info["model_name"] == "lightgbm") else "lightgbm_surrogate"
-        elif model_info and model_info["model_name"] in {"lightgbm", "random_forest"}:
+        elif model_info and model_info["model_name"] in {"random_forest", "lightgbm"}:
             mpath = PROJECT_ROOT / model_info["artifact_path"]
             loaded = joblib.load(mpath)
             model = loaded.named_steps["model"] if hasattr(loaded, "named_steps") else loaded
