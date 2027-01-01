@@ -33,67 +33,259 @@ from src.config import (
 from src.storage.feature_store import FeatureStoreClient
 
 st.set_page_config(
-    page_title="AgentWeather — Karachi 24h Forecast",
-    page_icon="🌤️",
+    page_title="AgentWeather | Karachi 24h Forecast",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # ==========================================
-# CUSTOM BROADCAST STYLING
+# EDITORIAL / PROFESSIONAL DESIGN SYSTEM
 # ==========================================
 st.markdown(
     """
     <style>
-      .hero-banner {
-        background: linear-gradient(135deg, #0B4F6C 0%, #0B6E99 55%, #1E96B8 100%);
-        color: #FFFFFF;
-        padding: 1.4rem 1.8rem;
-        border-radius: 14px;
-        margin-bottom: 1.1rem;
-        box-shadow: 0 6px 20px rgba(11, 79, 108, 0.18);
+      /* Global canvas & typography */
+      .stApp {
+        background-color: #F8FAFC;
+        color: #0F172A;
       }
-      .hero-title { font-size: 1.95rem; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
-      .hero-sub { font-size: 0.98rem; opacity: 0.92; margin-top: 0.25rem; }
+      section[data-testid="stSidebar"] {
+        background-color: #FFFFFF;
+        border-right: 1px solid #E2E8F0;
+      }
+      .block-container {
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
+        max-width: 1280px;
+      }
+
+      /* Sidebar brand & section headers */
+      .sb-brand {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.1rem;
+      }
+      .sb-sub {
+        font-size: 0.78rem;
+        color: #64748B;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .sb-section {
+        font-size: 0.70rem;
+        font-weight: 700;
+        color: #94A3B8;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        margin-top: 0.25rem;
+        margin-bottom: 0.45rem;
+      }
+      .sb-status-row {
+        font-size: 0.85rem;
+        color: #334155;
+        padding: 0.28rem 0;
+        border-bottom: 1px solid #F1F5F9;
+      }
+
+      /* Hero banner */
+      .hero-banner {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 58%, #0E4F6B 100%);
+        color: #FFFFFF;
+        padding: 1.55rem 1.9rem;
+        border-radius: 14px;
+        margin-bottom: 1.35rem;
+        border: 1px solid #1E293B;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #94A3B8;
+        margin-bottom: 0.45rem;
+      }
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #10B981;
+        display: inline-block;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      }
+      .hero-title {
+        font-size: 1.85rem;
+        font-weight: 750;
+        margin: 0;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        color: #F8FAFC;
+      }
+      .hero-desc {
+        font-size: 0.90rem;
+        color: #CBD5E1;
+        margin-top: 0.3rem;
+        font-weight: 400;
+      }
+      .hero-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.05rem;
+      }
+      .hero-pill {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        padding: 0.34rem 0.72rem;
+        font-size: 0.78rem;
+        color: #E2E8F0;
+        font-variant-numeric: tabular-nums;
+      }
+      .hero-pill b {
+        color: #FFFFFF;
+        font-weight: 600;
+        margin-right: 0.25rem;
+      }
+
+      /* Section header */
+      .section-kicker {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #64748B;
+        margin-bottom: 0.15rem;
+      }
+      .section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0F172A;
+        letter-spacing: -0.015em;
+        margin-bottom: 0.85rem;
+      }
+
+      /* KPI cards */
       .kpi-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 1rem 1.2rem;
-        box-shadow: 0 2px 8px rgba(20, 33, 61, 0.04);
-        margin-bottom: 0.85rem;
-        height: 100%;
+        border-top: 3px solid #0E4F6B;
+        border-radius: 10px;
+        padding: 1.05rem 1.25rem;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        margin-bottom: 0.9rem;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
-      .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; font-weight: 700; white-space: nowrap; }
-      .kpi-value { font-size: 1.65rem; font-weight: 800; color: #14213D; margin: 0.25rem 0; line-height: 1.15; white-space: nowrap; }
-      .kpi-meta { font-size: 0.82rem; color: #475569; }
+      .kpi-card:hover {
+        border-color: #CBD5E1;
+        border-top-color: #0284C7;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      }
+      .kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .kpi-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748B;
+        font-weight: 700;
+        white-space: nowrap;
+      }
       .badge-model {
         display: inline-block;
-        background: #E0F2FE;
-        color: #0369A1;
-        font-size: 0.70rem;
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        color: #334155;
+        font-size: 0.66rem;
         font-weight: 700;
-        padding: 0.14rem 0.5rem;
-        border-radius: 999px;
-        margin-top: 0.35rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.12rem 0.48rem;
+        border-radius: 6px;
+        white-space: nowrap;
       }
+      .kpi-value {
+        font-size: 1.80rem;
+        font-weight: 750;
+        color: #0F172A;
+        margin: 0.35rem 0 0.25rem 0;
+        line-height: 1.15;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+      }
+      .kpi-meta {
+        font-size: 0.80rem;
+        color: #64748B;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Tabs bar polish */
+      button[data-baseweb="tab"] {
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        color: #64748B !important;
+        padding: 0.55rem 0.25rem !important;
+        margin-right: 1.1rem !important;
+      }
+      button[data-baseweb="tab"][aria-selected="true"] {
+        color: #0F172A !important;
+        border-bottom-color: #0E4F6B !important;
+      }
+
+      /* Report editorial container */
       .report-box {
         background: #FFFFFF;
-        border-left: 5px solid #0B6E99;
-        border-top: 1px solid #E2E8F0;
-        border-right: 1px solid #E2E8F0;
-        border-bottom: 1px solid #E2E8F0;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #0E4F6B;
         border-radius: 10px;
-        padding: 1.2rem 1.5rem;
-        box-shadow: 0 3px 12px rgba(20, 33, 61, 0.05);
+        padding: 1.35rem 1.65rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        color: #1E293B;
+        line-height: 1.62;
+        font-size: 0.94rem;
       }
-      .alert-critical { border-left: 5px solid #DC2626; background: #FEF2F2; padding: 0.85rem 1.1rem; border-radius: 8px; margin-bottom: 0.75rem; }
-      .alert-warning  { border-left: 5px solid #D97706; background: #FFFBEB; padding: 0.85rem 1.1rem; border-radius: 8px; margin-bottom: 0.75rem; }
-      .alert-watch    { border-left: 5px solid #0284C7; background: #F0F9FF; padding: 0.85rem 1.1rem; border-radius: 8px; margin-bottom: 0.75rem; }
-      .sev-pill { font-size: 0.70rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.14rem 0.5rem; border-radius: 999px; color: #FFFFFF; }
-      .sev-critical { background: #DC2626; }
-      .sev-warning  { background: #D97706; }
-      .sev-watch    { background: #0284C7; }
+
+      /* Alert cards */
+      .alert-critical { border: 1px solid #FECACA; border-left: 4px solid #B91C1C; background: #FEF2F2; padding: 0.95rem 1.15rem; border-radius: 8px; margin-bottom: 0.75rem; }
+      .alert-warning  { border: 1px solid #FDE68A; border-left: 4px solid #B45309; background: #FFFBEB; padding: 0.95rem 1.15rem; border-radius: 8px; margin-bottom: 0.75rem; }
+      .alert-watch    { border: 1px solid #BAE6FD; border-left: 4px solid #0369A1; background: #F0F9FF; padding: 0.95rem 1.15rem; border-radius: 8px; margin-bottom: 0.75rem; }
+      .sev-pill { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.14rem 0.5rem; border-radius: 4px; color: #FFFFFF; }
+      .sev-critical { background: #B91C1C; }
+      .sev-warning  { background: #B45309; }
+      .sev-watch    { background: #0369A1; }
+
+      /* Trace cards */
+      .trace-item {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 3px solid #0E4F6B;
+        border-radius: 8px;
+        padding: 0.6rem 0.85rem;
+        margin-bottom: 0.45rem;
+        font-size: 0.83rem;
+        color: #334155;
+      }
+      .trace-step {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #0E4F6B;
+        display: block;
+        margin-bottom: 0.12rem;
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -176,9 +368,9 @@ def _build_trend_figure(features_df: pd.DataFrame, metric: str, forecast_val: fl
             y=sub[metric],
             mode="lines",
             name="Observed",
-            line=dict(color="#0B6E99", width=2.3),
+            line=dict(color="#0F172A", width=2.0),
             fill="tozeroy",
-            fillcolor="rgba(11, 110, 153, 0.08)",
+            fillcolor="rgba(15, 23, 42, 0.05)",
         )
     )
     if forecast_val is not None and target_ts_str:
@@ -191,22 +383,23 @@ def _build_trend_figure(features_df: pd.DataFrame, metric: str, forecast_val: fl
                 y=[last_val, forecast_val],
                 mode="lines+markers",
                 name="+24h Forecast",
-                line=dict(color="#DC2626", width=2.2, dash="dash"),
-                marker=dict(size=[5, 11], color=["#0B6E99", "#DC2626"], symbol=["circle", "diamond"]),
+                line=dict(color="#0284C7", width=2.2, dash="dash"),
+                marker=dict(size=[5, 10], color=["#0F172A", "#0284C7"], symbol=["circle", "diamond"]),
             )
         )
     fig.update_layout(
-        title=dict(text=f"{meta['display_name']} — Recent {lookback_hours}h & +24h Forecast", font=dict(size=14)),
+        title=dict(text=f"{meta['display_name']} — {lookback_hours}h History & +24h Forecast", font=dict(size=13, color="#0F172A")),
         yaxis_title=meta["unit"],
         xaxis_title="",
-        height=310,
-        margin=dict(l=40, r=20, t=42, b=30),
-        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1),
+        height=300,
+        margin=dict(l=40, r=18, t=42, b=28),
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1, font=dict(size=11)),
         plot_bgcolor="#FFFFFF",
         paper_bgcolor="#FFFFFF",
+        font=dict(color="#334155"),
     )
-    fig.update_xaxes(showgrid=True, gridcolor="#F1F5F9")
-    fig.update_yaxes(showgrid=True, gridcolor="#F1F5F9")
+    fig.update_xaxes(showgrid=True, gridcolor="#F1F5F9", zeroline=False)
+    fig.update_yaxes(showgrid=True, gridcolor="#F1F5F9", zeroline=False)
     return fig
 
 
@@ -217,20 +410,22 @@ def _build_wind_polar(wind_dir: float, wind_speed: float) -> go.Figure:
             r=[wind_speed],
             theta=[wind_dir],
             width=[24],
-            marker_color="#0B6E99",
-            marker_line_color="#0B4F6C",
-            marker_line_width=1.5,
+            marker_color="#0E4F6B",
+            marker_line_color="#0F172A",
+            marker_line_width=1.2,
             name="24h Wind",
         )
     )
     fig.update_layout(
         polar=dict(
-            angularaxis=dict(direction="clockwise", rotation=90, dtick=45),
-            radialaxis=dict(visible=True, range=[0, max(35.0, wind_speed * 1.25)]),
+            bgcolor="#F8FAFC",
+            angularaxis=dict(direction="clockwise", rotation=90, dtick=45, gridcolor="#E2E8F0"),
+            radialaxis=dict(visible=True, range=[0, max(35.0, wind_speed * 1.25)], gridcolor="#E2E8F0"),
         ),
-        height=260,
-        margin=dict(l=30, r=30, t=35, b=20),
-        title=dict(text=f"Forecast Wind Vector: {wind_speed:.1f} km/h {degrees_to_compass(wind_dir)} ({wind_dir:.0f}°)", font=dict(size=13)),
+        height=265,
+        margin=dict(l=30, r=30, t=40, b=20),
+        title=dict(text=f"Wind Vector · {wind_speed:.1f} km/h {degrees_to_compass(wind_dir)} ({wind_dir:.0f}°)", font=dict(size=13, color="#0F172A")),
+        paper_bgcolor="#FFFFFF",
         showlegend=False,
     )
     return fig
@@ -256,38 +451,39 @@ eval_df: pd.DataFrame = data["eval_df"]
 # SIDEBAR
 # ==========================================
 with st.sidebar:
-    st.markdown("### 🌤️ AgentWeather")
-    st.caption(f"Haal-e-Mausam · {CITY_NAME}, {COUNTRY}")
+    st.markdown('<div class="sb-brand">AgentWeather</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sb-sub">Haal-e-Mausam · {CITY_NAME}, {COUNTRY}</div>', unsafe_allow_html=True)
     st.divider()
 
-    st.markdown("**System Status**")
+    st.markdown('<div class="sb-section">System Status</div>', unsafe_allow_html=True)
     n_models = len(registry.get("models", {}))
     n_drifted = int(drift_df["drifted"].sum()) if (not drift_df.empty and "drifted" in drift_df.columns) else 0
     n_drifted_runs = int(drift_df.loc[drift_df["drifted"] == True, "run_id"].nunique()) if (not drift_df.empty and "drifted" in drift_df.columns and "run_id" in drift_df.columns) else 0  # noqa: E712
     n_total_calls = len(calls_df)
     n_failures = int((calls_df["status"] != "success").sum()) if (not calls_df.empty and "status" in calls_df.columns) else 0
-    st.write(f"📦 Features rows: **{len(features_df):,}**")
-    st.write(f"🏆 Champion models: **{n_models}** *(6 metrics)*")
-    st.write(f"📜 Forecast ledger: **{len(ledger_df):,}** entries")
-    st.write(f"🚨 Alerts logged: **{len(alerts_df):,}**")
-    st.write(f"📉 Drifted checks: **{n_drifted}** *({n_drifted_runs} runs)*")
-    st.write(f"⚠️ LLM fallback/errors: **{n_failures}** */ {n_total_calls} calls*")
-    st.caption("9 sub-targets cover 6 core metrics (incl. rain prob & wind sin/cos). Drift checks = per-feature × detector.")
+    st.markdown(f"Features rows: **{len(features_df):,}**")
+    st.markdown(f"Champion models: **{n_models}** *(6 metrics)*")
+    st.markdown(f"Forecast ledger: **{len(ledger_df):,}** entries")
+    st.markdown(f"Alerts logged: **{len(alerts_df):,}**")
+    st.markdown(f"Drifted checks: **{n_drifted}** *({n_drifted_runs} runs)*")
+    st.markdown(f"LLM fallback/errors: **{n_failures}** */ {n_total_calls} calls*")
+    st.caption("9 sub-targets cover 6 core metrics (incl. rain prob & wind sin/cos). Drift checks = per-feature x detector.")
     st.divider()
 
-    lookback_hours = st.slider("Forecast chart lookback (hours)", min_value=48, max_value=336, value=120, step=24)
+    st.markdown('<div class="sb-section">Controls</div>', unsafe_allow_html=True)
+    lookback_hours = st.slider("Chart lookback (hours)", min_value=48, max_value=336, value=120, step=24)
 
-    if st.button("🔄 Refresh Dashboard Data", width="stretch"):
+    if st.button("Refresh Data", width="stretch"):
         st.cache_data.clear()
         st.rerun()
 
-    if st.button("🤖 Run Local Agent Cycle", width="stretch"):
-        with st.spinner("Running LangGraph (Forecast -> Alert -> Drift -> Weather Report)..."):
+    if st.button("Run Agent Cycle", width="stretch"):
+        with st.spinner("Running LangGraph pipeline (Forecast -> Alert -> Drift -> Report)..."):
             from src.agents.graph import execute_agent_cycle
 
             execute_agent_cycle(run_mode="manual", force_report=True, sync_hopsworks=False)
         st.cache_data.clear()
-        st.success("Agent cycle complete!")
+        st.success("Agent cycle complete.")
         st.rerun()
 
 
@@ -316,12 +512,13 @@ run_id = agent_state.get("run_id", "—")
 st.markdown(
     f"""
     <div class="hero-banner">
-      <div class="hero-title">AgentWeather — {CITY_NAME} 24-Hour Weather & AQI Report</div>
-      <div class="hero-sub">
-        Haal-e-Mausam · Autonomous Multi-Metric Forecasting & LangGraph Agentic Reasoning Layer<br/>
-        <b>Latest Observation:</b> {_fmt_local(feat_ts_str)} &nbsp;|&nbsp;
-        <b>Forecast Valid:</b> {_fmt_local(target_ts_str)} &nbsp;|&nbsp;
-        <b>Run ID:</b> <code>{run_id}</code>
+      <div class="hero-eyebrow"><span class="live-dot"></span> LIVE &nbsp;·&nbsp; {CITY_NAME.upper()}, {COUNTRY.upper()} &nbsp;·&nbsp; 24H HORIZON</div>
+      <div class="hero-title">AgentWeather — {CITY_NAME} Weather &amp; AQI Forecast</div>
+      <div class="hero-desc">Haal-e-Mausam · Automated Multi-Metric Forecasting &amp; LangGraph Agentic Reasoning</div>
+      <div class="hero-meta-row">
+        <span class="hero-pill"><b>Observed:</b> {_fmt_local(feat_ts_str)}</span>
+        <span class="hero-pill"><b>Valid:</b> {_fmt_local(target_ts_str)}</span>
+        <span class="hero-pill"><b>Run:</b> {run_id}</span>
       </div>
     </div>
     """,
@@ -340,7 +537,11 @@ if features_df.empty or not forecasts:
 # ==========================================
 # TOP KPI ROW — ALL 6 METRICS (+24H)
 # ==========================================
-st.subheader("24-Hour Ahead Forecasts — All 6 Core Metrics")
+st.markdown(
+    '<div class="section-kicker">Forecast Summary</div>'
+    '<div class="section-title">24-Hour Ahead Outlook — All 6 Core Metrics</div>',
+    unsafe_allow_html=True,
+)
 
 aqi_val = forecasts.get("us_aqi")
 temp_val = forecasts.get("temperature_2m")
@@ -355,26 +556,27 @@ wdir_val = forecasts.get("wind_direction_10m")
 def _delta_str(metric: str, val: float | None, unit: str, decimals: int = 1) -> str:
     cur = current_obs.get(metric)
     if val is None or cur is None:
-        return "vs current: —"
+        return "Current: —"
     diff = val - cur
-    arrow = "▲" if diff > 0 else ("▼" if diff < 0 else "▬")
-    return f"{arrow} {diff:+.{decimals}f} {unit} vs now ({cur:.{decimals}f})"
+    sign = "+" if diff > 0 else ""
+    u = f" {unit}" if unit else ""
+    return f"{sign}{diff:.{decimals}f}{u} vs current ({cur:.{decimals}f})"
 
 
 def _model_badge(metric: str) -> str:
     info = forecast_models.get(metric, {})
     m = info.get("model_name", "champion")
     v = info.get("version", 1)
-    return f"{m} v{v}"
+    return f"{m} · v{v}"
 
 
 card_specs = [
     ("AQI (US)", f"{aqi_val:.0f}" if aqi_val is not None else "—", f"{_aqi_category(aqi_val or 0)} · {_delta_str('us_aqi', aqi_val, '', 0)}", _model_badge("us_aqi")),
     ("TEMP (2M)", f"{temp_val:.1f}°C" if temp_val is not None else "—", _delta_str("temperature_2m", temp_val, "°C", 1), _model_badge("temperature_2m")),
-    ("PRECIPITATION", f"{precip_val:.2f} mm" if precip_val is not None else "—", f"Prob: {prob_val:.0f}%" if prob_val is not None else "Prob: —", _model_badge("precipitation")),
+    ("PRECIPITATION", f"{precip_val:.2f} mm" if precip_val is not None else "—", f"Rain probability: {prob_val:.0f}%" if prob_val is not None else "Rain probability: —", _model_badge("precipitation")),
     ("HUMIDITY", f"{hum_val:.0f}%" if hum_val is not None else "—", _delta_str("relative_humidity_2m", hum_val, "%", 0), _model_badge("relative_humidity_2m")),
     ("UV INDEX", f"{uv_val:.2f}" if uv_val is not None else "—", _delta_str("uv_index", uv_val, "UV", 2), _model_badge("uv_index")),
-    ("WIND (10M)", f"{wind_val:.1f} km/h" if wind_val is not None else "—", f"Dir: {degrees_to_compass(wdir_val or 0)} ({wdir_val:.0f}°)" if wdir_val is not None else "Dir: —", _model_badge("wind_speed_10m")),
+    ("WIND (10M)", f"{wind_val:.1f} km/h" if wind_val is not None else "—", f"Direction: {degrees_to_compass(wdir_val or 0)} ({wdir_val:.0f}°)" if wdir_val is not None else "Direction: —", _model_badge("wind_speed_10m")),
 ]
 
 for row_specs in (card_specs[:3], card_specs[3:]):
@@ -384,10 +586,12 @@ for row_specs in (card_specs[:3], card_specs[3:]):
             st.markdown(
                 f"""
                 <div class="kpi-card">
-                  <div class="kpi-label">{lbl}</div>
+                  <div class="kpi-top">
+                    <span class="kpi-label">{lbl}</span>
+                    <span class="badge-model">{badge}</span>
+                  </div>
                   <div class="kpi-value">{val}</div>
                   <div class="kpi-meta">{meta}</div>
-                  <span class="badge-model">{badge}</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -492,7 +696,10 @@ with tab_activity:
         trace = agent_state.get("execution_trace", [])
         if trace:
             for idx, step in enumerate(trace, 1):
-                st.info(f"**Step {idx}:** {step}")
+                st.markdown(
+                    f'<div class="trace-item"><span class="trace-step">Step {idx}</span>{step}</div>',
+                    unsafe_allow_html=True,
+                )
         else:
             st.caption("No trace recorded yet.")
 
@@ -629,17 +836,18 @@ with tab_drift:
         latest_psi = drift_df[drift_df["detector"] == "PSI"].sort_values("timestamp").drop_duplicates(subset=["metric"], keep="last")
         if not latest_psi.empty:
             fig_psi = go.Figure()
-            colors = ["#DC2626" if d else "#0B6E99" for d in latest_psi["drifted"]]
+            colors = ["#B91C1C" if d else "#0E4F6B" for d in latest_psi["drifted"]]
             fig_psi.add_trace(
                 go.Bar(x=latest_psi["metric"], y=latest_psi["score"], marker_color=colors, name="PSI Score")
             )
-            fig_psi.add_hline(y=0.25, line_dash="dash", line_color="#DC2626", annotation_text="Drift Threshold (0.25)")
+            fig_psi.add_hline(y=0.25, line_dash="dash", line_color="#B91C1C", annotation_text="Threshold (0.25)")
             fig_psi.update_layout(
-                title="Latest Population Stability Index (PSI) by Feature",
+                title=dict(text="Latest Population Stability Index (PSI) by Feature", font=dict(size=13, color="#0F172A")),
                 yaxis_title="PSI",
                 height=320,
                 plot_bgcolor="#FFFFFF",
                 paper_bgcolor="#FFFFFF",
+                font=dict(color="#334155"),
             )
             st.plotly_chart(fig_psi, width="stretch")
 
