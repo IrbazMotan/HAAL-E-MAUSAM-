@@ -479,12 +479,20 @@ with st.sidebar:
 
     if st.button("Run Agent Cycle", width="stretch"):
         with st.spinner("Running LangGraph pipeline (Forecast -> Alert -> Drift -> Report)..."):
-            from src.agents.graph import execute_agent_cycle
+            try:
+                from src.agents.graph import execute_agent_cycle
 
-            execute_agent_cycle(run_mode="manual", force_report=True, sync_hopsworks=False)
-        st.cache_data.clear()
-        st.success("Agent cycle complete.")
-        st.rerun()
+                execute_agent_cycle(run_mode="manual", force_report=True, sync_hopsworks=False)
+                st.cache_data.clear()
+                st.success("Agent cycle complete.")
+                st.rerun()
+            except Exception as exc:
+                st.error(
+                    f"Unable to run live cycle in this environment ({type(exc).__name__}). "
+                    "Automated runs execute on GitHub Actions (Python 3.11) and sync here automatically."
+                )
+                with st.expander("Technical details"):
+                    st.code(str(exc))
 
 
 # ==========================================
