@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:53:06.492040+00:00",
+  "updated_at": "2027-01-01T08:04:20.808490+00:00",
   "models": {
     "us_aqi": {
       "target": "us_aqi",
@@ -1711,23 +1711,23 @@
   "wind_direction_circular_test_eval": [
     {
       "model_name": "naive_24h",
-      "mae_deg": 21.47,
-      "rmse_deg": 34.72
+      "mae_deg": 21.37,
+      "rmse_deg": 34.63
     },
     {
       "model_name": "sarimax",
-      "mae_deg": 30.13,
-      "rmse_deg": 43.66
+      "mae_deg": 30.71,
+      "rmse_deg": 44.02
     },
     {
       "model_name": "lightgbm",
-      "mae_deg": 19.24,
-      "rmse_deg": 31.6
+      "mae_deg": 19.29,
+      "rmse_deg": 31.79
     },
     {
       "model_name": "lstm",
-      "mae_deg": 19.77,
-      "rmse_deg": 32.02
+      "mae_deg": 20.19,
+      "rmse_deg": 32.21
     }
   ]
 }
