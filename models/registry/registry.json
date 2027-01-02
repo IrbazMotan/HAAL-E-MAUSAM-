@@ -1,12 +1,12 @@
 {
-  "updated_at": "2027-01-01T12:06:57.852885+00:00",
+  "updated_at": "2027-01-02T07:41:51.987638+00:00",
   "models": {
     "us_aqi": {
       "target": "us_aqi",
       "model_name": "lstm",
       "family": "Deep Learning",
-      "version": 1,
-      "artifact_path": "models/registry/us_aqi/v1/model.pt",
+      "version": 2,
+      "artifact_path": "models/registry/us_aqi/v2/model.pt",
       "features": [
         "us_aqi",
         "us_aqi_lag_1h",
@@ -28,18 +28,19 @@
         "pm2_5"
       ],
       "val_metrics": {
-        "rmse": 15.9298,
-        "mae": 11.6264,
-        "r2": 0.5606
+        "rmse": 15.7988,
+        "mae": 11.6006,
+        "r2": 0.5678
       },
       "test_metrics": {
-        "rmse": 11.2946,
-        "mae": 7.7709,
-        "r2": 0.6555
+        "rmse": 11.1713,
+        "mae": 7.8132,
+        "r2": 0.6628
       },
-      "trained_at": "2027-01-01T12:02:06.297703+00:00",
+      "trained_at": "2027-01-02T07:40:44.105085+00:00",
       "clip_min": 0.0,
-      "clip_max": 500.0
+      "clip_max": 500.0,
+      "hopsworks_version": null
     },
     "temperature_2m": {
       "target": "temperature_2m",
@@ -733,8 +734,8 @@
       "target": "wind_dir_sin",
       "model_name": "lstm",
       "family": "Deep Learning",
-      "version": 1,
-      "artifact_path": "models/registry/wind_dir_sin/v1/model.pt",
+      "version": 2,
+      "artifact_path": "models/registry/wind_dir_sin/v2/model.pt",
       "features": [
         "wind_dir_sin",
         "wind_dir_sin_lag_1h",
@@ -756,18 +757,19 @@
         "pm2_5"
       ],
       "val_metrics": {
-        "rmse": 0.4933,
-        "mae": 0.3639,
-        "r2": 0.5111
+        "rmse": 0.4897,
+        "mae": 0.3566,
+        "r2": 0.5174
       },
       "test_metrics": {
-        "rmse": 0.3461,
-        "mae": 0.2312,
-        "r2": 0.5558
+        "rmse": 0.3428,
+        "mae": 0.2212,
+        "r2": 0.5753
       },
-      "trained_at": "2027-01-01T12:06:39.266085+00:00",
+      "trained_at": "2027-01-02T07:41:43.656428+00:00",
       "clip_min": -1.0,
-      "clip_max": 1.0
+      "clip_max": 1.0,
+      "hopsworks_version": null
     },
     "wind_dir_cos": {
       "target": "wind_dir_cos",
@@ -813,23 +815,23 @@
   "wind_direction_circular_test_eval": [
     {
       "model_name": "naive_24h",
-      "mae_deg": 21.37,
-      "rmse_deg": 34.63
+      "mae_deg": 21.28,
+      "rmse_deg": 34.55
     },
     {
       "model_name": "sarimax",
-      "mae_deg": 30.71,
-      "rmse_deg": 44.02
+      "mae_deg": 32.71,
+      "rmse_deg": 46.44
     },
     {
       "model_name": "random_forest",
-      "mae_deg": 20.16,
-      "rmse_deg": 32.72
+      "mae_deg": 20.28,
+      "rmse_deg": 33.12
     },
     {
       "model_name": "lstm",
-      "mae_deg": 20.19,
-      "rmse_deg": 32.21
+      "mae_deg": 19.4,
+      "rmse_deg": 31.93
     }
   ]
 }

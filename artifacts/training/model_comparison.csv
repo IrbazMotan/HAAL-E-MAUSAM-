@@ -1,37 +1,37 @@
 target,model_name,family,val_rmse,val_mae,val_r2,test_rmse,test_mae,test_r2,train_rows,val_rows,test_rows,is_best_in_run,promoted
-us_aqi,naive_24h,Baseline,19.1952,13.768,0.3619,13.9042,9.2716,0.4779,26983,5758,5759,False,False
-us_aqi,sarimax,Statistical,24.8527,20.2479,-0.0696,19.3169,15.0678,-0.0076,26983,5758,5759,False,False
-us_aqi,random_forest,Classical ML,16.315,11.7881,0.539,11.1331,7.4611,0.6653,26983,5758,5759,False,False
-us_aqi,lstm,Deep Learning,15.9298,11.6264,0.5606,11.2946,7.7709,0.6555,26983,5758,5759,True,True
-temperature_2m,naive_24h,Baseline,1.3657,0.9325,0.9184,0.972,0.6518,0.9411,26983,5758,5759,False,False
-temperature_2m,sarimax,Statistical,5.4646,4.5353,-0.3058,3.0314,1.7781,0.427,26983,5758,5759,False,False
-temperature_2m,random_forest,Classical ML,1.3579,0.9374,0.9194,0.9773,0.666,0.9404,26983,5758,5759,True,True
-temperature_2m,lstm,Deep Learning,1.3717,0.9664,0.9177,1.0137,0.7299,0.9359,26983,5758,5759,False,False
-precipitation,naive_24h,Baseline,0.5354,0.0511,-0.8613,0.0629,0.0164,-0.5657,26983,5758,5759,False,False
-precipitation,sarimax,Statistical,0.3946,0.0486,-0.0111,0.0811,0.0522,-1.6074,26983,5758,5759,False,False
-precipitation,random_forest,Classical ML,0.392,0.0515,0.0021,0.0531,0.022,-0.1168,26983,5758,5759,False,False
-precipitation,lstm,Deep Learning,0.3779,0.043,0.0725,0.062,0.0277,-0.5214,26983,5758,5759,True,True
-precipitation_probability,naive_24h,Baseline,13.4852,4.1379,-0.7494,5.7116,1.4704,-0.0009,16349,3480,3480,False,False
-precipitation_probability,sarimax,Statistical,10.5137,2.567,-0.0634,5.8289,1.2511,-0.0424,16349,3480,3480,False,False
-precipitation_probability,random_forest,Classical ML,10.4131,4.4592,-0.0431,5.093,2.118,0.2042,16349,3480,3480,False,False
-precipitation_probability,lstm,Deep Learning,10.1886,3.4013,0.0013,5.4029,2.1021,0.1044,16349,3480,3480,True,True
-relative_humidity_2m,naive_24h,Baseline,13.4906,9.3282,0.6382,10.287,6.1672,0.728,26983,5758,5759,False,False
-relative_humidity_2m,sarimax,Statistical,16.6672,13.2354,0.4477,12.8489,8.3905,0.5756,26983,5758,5759,False,False
-relative_humidity_2m,random_forest,Classical ML,13.1475,10.0715,0.6564,9.5189,6.3376,0.7671,26983,5758,5759,False,False
-relative_humidity_2m,lstm,Deep Learning,12.9835,10.1108,0.6649,9.6164,6.5377,0.7623,26983,5758,5759,True,True
-uv_index,naive_24h,Baseline,0.4155,0.0952,0.9636,0.4945,0.1503,0.9585,26983,5758,5759,False,False
-uv_index,sarimax,Statistical,1.2991,1.1529,0.6442,1.0156,0.7369,0.8249,26983,5758,5759,False,False
-uv_index,random_forest,Classical ML,0.3762,0.1144,0.9702,0.409,0.1604,0.9716,26983,5758,5759,False,False
-uv_index,lstm,Deep Learning,0.3431,0.12,0.9752,0.4296,0.1845,0.9687,26983,5758,5759,True,True
-wind_speed_10m,naive_24h,Baseline,3.7751,2.7483,0.0814,3.1034,2.405,0.5237,26983,5758,5759,False,False
-wind_speed_10m,sarimax,Statistical,6.8661,5.9969,-2.0386,5.2372,4.2356,-0.3563,26983,5758,5759,False,False
-wind_speed_10m,random_forest,Classical ML,3.3267,2.5427,0.2867,2.8148,2.1912,0.6082,26983,5758,5759,True,True
-wind_speed_10m,lstm,Deep Learning,3.425,2.5971,0.2439,3.0426,2.359,0.5422,26983,5758,5759,False,False
-wind_dir_sin,naive_24h,Baseline,0.5509,0.3243,0.3901,0.3945,0.2112,0.4229,26983,5758,5759,False,False
-wind_dir_sin,sarimax,Statistical,0.9831,0.7096,-0.9419,0.6722,0.451,-0.6758,26983,5758,5759,False,False
-wind_dir_sin,random_forest,Classical ML,0.5017,0.3648,0.4943,0.3495,0.2189,0.5471,26983,5758,5759,False,False
-wind_dir_sin,lstm,Deep Learning,0.4933,0.3639,0.5111,0.3461,0.2312,0.5558,26983,5758,5759,True,True
-wind_dir_cos,naive_24h,Baseline,0.4604,0.3135,0.4207,0.3509,0.2362,0.6011,26983,5758,5759,False,False
-wind_dir_cos,sarimax,Statistical,0.5612,0.4232,0.1392,0.3748,0.2679,0.5449,26983,5758,5759,False,False
-wind_dir_cos,random_forest,Classical ML,0.4116,0.3155,0.5369,0.3047,0.2267,0.6992,26983,5758,5759,False,False
-wind_dir_cos,lstm,Deep Learning,0.3924,0.3006,0.5791,0.3158,0.2378,0.677,26983,5758,5759,True,True
+us_aqi,naive_24h,Baseline,19.2227,13.7997,0.3602,13.861,9.2385,0.4809,26999,5761,5762,False,False
+us_aqi,sarimax,Statistical,24.7926,19.8989,-0.0643,19.2698,14.9025,-0.0032,26999,5761,5762,False,False
+us_aqi,random_forest,Classical ML,16.4548,11.8996,0.5312,11.2042,7.483,0.6608,26999,5761,5762,False,False
+us_aqi,lstm,Deep Learning,15.7988,11.6006,0.5678,11.1713,7.8132,0.6628,26999,5761,5762,True,True
+temperature_2m,naive_24h,Baseline,1.3996,0.9466,0.9145,0.9768,0.6553,0.9412,26999,5761,5762,False,False
+temperature_2m,sarimax,Statistical,4.3729,3.5935,0.1657,2.4563,1.4694,0.628,26999,5761,5762,False,False
+temperature_2m,random_forest,Classical ML,1.3794,0.9529,0.917,0.981,0.6702,0.9407,26999,5761,5762,True,False
+temperature_2m,lstm,Deep Learning,1.3818,0.9807,0.9167,0.9702,0.6639,0.942,26999,5761,5762,False,False
+precipitation,naive_24h,Baseline,0.5352,0.0511,-0.8613,0.0628,0.0164,-0.5656,26999,5761,5762,False,False
+precipitation,sarimax,Statistical,0.3942,0.0458,-0.0093,0.0778,0.0485,-1.3963,26999,5761,5762,False,False
+precipitation,random_forest,Classical ML,0.3885,0.0511,0.0196,0.0524,0.0226,-0.0899,26999,5761,5762,False,False
+precipitation,lstm,Deep Learning,0.3798,0.0383,0.063,0.0661,0.0271,-0.7332,26999,5761,5762,True,False
+precipitation_probability,naive_24h,Baseline,13.4796,4.1367,-0.7495,5.7089,1.468,-0.0008,16365,3483,3483,False,False
+precipitation_probability,sarimax,Statistical,10.5094,2.567,-0.0634,5.8272,1.2556,-0.0427,16365,3483,3483,False,False
+precipitation_probability,random_forest,Classical ML,10.4499,4.521,-0.0514,5.0341,2.0886,0.2218,16365,3483,3483,True,False
+precipitation_probability,lstm,Deep Learning,10.4945,3.886,-0.0604,5.3199,2.0442,0.1309,16365,3483,3483,False,False
+relative_humidity_2m,naive_24h,Baseline,13.7299,9.4605,0.6258,10.2808,6.1581,0.7339,26999,5761,5762,False,False
+relative_humidity_2m,sarimax,Statistical,20.4914,15.89,0.1665,16.0991,9.9443,0.3475,26999,5761,5762,False,False
+relative_humidity_2m,random_forest,Classical ML,13.3081,10.1596,0.6484,9.6621,6.4436,0.765,26999,5761,5762,False,False
+relative_humidity_2m,lstm,Deep Learning,13.3032,9.9949,0.6487,9.3189,6.1021,0.7814,26999,5761,5762,True,False
+uv_index,naive_24h,Baseline,0.4149,0.0946,0.9638,0.4945,0.1505,0.9583,26999,5761,5762,False,False
+uv_index,sarimax,Statistical,1.2738,1.131,0.6586,0.9884,0.7171,0.8334,26999,5761,5762,False,False
+uv_index,random_forest,Classical ML,0.3761,0.1136,0.9702,0.4085,0.1606,0.9716,26999,5761,5762,False,False
+uv_index,lstm,Deep Learning,0.3548,0.1269,0.9735,0.4318,0.1847,0.9682,26999,5761,5762,True,False
+wind_speed_10m,naive_24h,Baseline,3.7795,2.752,0.0779,3.106,2.4082,0.5221,26999,5761,5762,False,False
+wind_speed_10m,sarimax,Statistical,5.9868,5.1517,-1.3138,4.6689,3.7821,-0.0799,26999,5761,5762,False,False
+wind_speed_10m,random_forest,Classical ML,3.3579,2.577,0.2721,2.8444,2.2244,0.5992,26999,5761,5762,True,False
+wind_speed_10m,lstm,Deep Learning,3.4974,2.6698,0.2104,3.1273,2.4287,0.5155,26999,5761,5762,False,False
+wind_dir_sin,naive_24h,Baseline,0.5513,0.3252,0.3881,0.3938,0.2104,0.4396,26999,5761,5762,False,False
+wind_dir_sin,sarimax,Statistical,0.9896,0.7304,-0.9712,0.6957,0.4762,-0.7491,26999,5761,5762,False,False
+wind_dir_sin,random_forest,Classical ML,0.5055,0.3681,0.4855,0.3535,0.2198,0.5486,26999,5761,5762,False,False
+wind_dir_sin,lstm,Deep Learning,0.4897,0.3566,0.5174,0.3428,0.2212,0.5753,26999,5761,5762,True,True
+wind_dir_cos,naive_24h,Baseline,0.4629,0.3154,0.4175,0.3497,0.2351,0.606,26999,5761,5762,False,False
+wind_dir_cos,sarimax,Statistical,0.4638,0.3552,0.4152,0.3395,0.2537,0.6285,26999,5761,5762,False,False
+wind_dir_cos,random_forest,Classical ML,0.4127,0.3166,0.5371,0.3045,0.2261,0.7012,26999,5761,5762,False,False
+wind_dir_cos,lstm,Deep Learning,0.3995,0.3017,0.5662,0.3009,0.2197,0.7083,26999,5761,5762,True,False
